@@ -1,0 +1,12 @@
+{
+  "name": "blankpage-ai-review",
+  "main": "src/review.ts",
+  "compatibility_date": "2026-12-11",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./.wrangler/review-assets",
+    "run_worker_first": true
+  }
+}
