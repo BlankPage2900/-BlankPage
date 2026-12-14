@@ -24,9 +24,9 @@ export function locationHash(destination: Destination) {
   return `#${destination.screen}${destination.taskId ? `/${destination.taskId}` : ''}`
 }
 
-export function readNavigation(preview: boolean): NavigationEntry {
+export function readNavigation(signedIn: boolean): NavigationEntry {
   const [hash, taskId] = window.location.hash.slice(1).split('/')
-  const screen = screens.find(([id]) => id === hash)?.[0] ?? (preview ? 'welcome' : 'conversation')
+  const screen = screens.find(([id]) => id === hash)?.[0] ?? (signedIn ? 'conversation' : 'welcome')
   const destination = destinationFor(screen, false, taskId)
   const entry = window.history.state as NavigationEntry | null
   if (entry?.blankPage === 1 && entry.destination.screen === screen &&

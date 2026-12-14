@@ -118,7 +118,9 @@ export function useSession(preview: boolean) {
       const expected = await identity(result)
       const user = await identity(await request('GET', signal))
       if (expected.user_id !== user.user_id || pending()) throw new Error()
-      window.history.replaceState(null, '', '#task-panel')
+      // Keep the task landing page for sign-ins initiated from the engineering workspace.
+      const engineering = window.history.state?.destination?.creator === true
+      window.history.replaceState(null, '', engineering ? '#task-panel' : '#conversation')
       setState({ phase: 'active', user })
       notify()
     } catch {

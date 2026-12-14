@@ -208,7 +208,8 @@ function App() {
 function Workspace({ session }: { session: Session }) {
   const t = useText()
   const { preview } = session
-  const [entry, setEntry] = useState(() => readNavigation(preview))
+  const signedIn = !!session.user && !preview
+  const [entry, setEntry] = useState(() => readNavigation(signedIn))
   const { screen, creator, taskId } = entry.destination
   const authenticated = session.phase === 'active'
   const tasks = useTaskFeed(creator && authenticated, session.expired)
@@ -318,6 +319,7 @@ function Workspace({ session }: { session: Session }) {
 
   function back() {
     const fallback = screen === 'terms' ? destinationFor('register', creator) :
+      screen === 'sign-in' ? destinationFor('welcome', false) :
       screen === 'task-details' ? destinationFor('task-panel', creator) : modeHome
     returnTo(entry.trail.at(-1) ?? fallback)
   }
@@ -349,14 +351,14 @@ function Workspace({ session }: { session: Session }) {
   }, [preview])
 
   useEffect(() => {
-    window.history.replaceState(readNavigation(preview), '')
+    window.history.replaceState(readNavigation(signedIn), '')
     function onPopState() {
       setPlaying(false)
-      show(readNavigation(preview), true)
+      show(readNavigation(signedIn), true)
     }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
-  }, [preview])
+  }, [signedIn])
 
   useEffect(() => {
     if (!preview) return
