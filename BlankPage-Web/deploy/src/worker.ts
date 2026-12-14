@@ -1,3 +1,5 @@
+import { publicApi } from './public-api.mjs'
+
 interface Environment {
   API_ORIGIN?: string
 }
@@ -33,10 +35,11 @@ export default {
       }, { status: 403, headers: { 'Cache-Control': 'no-store' } })
     }
     if (!env.API_ORIGIN) {
-      return Response.json({ error: 'The API service is unavailable.' }, { status: 503 })
+      return publicApi(incoming, request.method)
     }
     const origin = URL.parse(env.API_ORIGIN)
-    if (origin?.protocol !== 'https:') {
+    if (origin?.protocol !== 'https:' || origin.origin === incoming.origin ||
+        origin.hostname.endsWith('.hf.space')) {
       return Response.json({ error: 'The API service is unavailable.' }, { status: 503 })
     }
 

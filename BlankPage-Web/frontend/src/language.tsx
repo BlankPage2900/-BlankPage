@@ -2,6 +2,9 @@ import { createContext, useContext, useLayoutEffect, useState, type ReactNode } 
 
 // Source strings are fixed UI copy. Never translate names, identifiers or user data.
 const zh: Record<string, string> = {
+  "Enter a finite, non-negative temperature in kelvin.": "请输入大于或等于零的有限温度值，单位为 K。",
+  "No Varshni parameters for this material and valley.": "此材料和能谷没有可用的 Varshni 参数。",
+  "The calculation did not produce a finite value.": "计算结果无效，请检查输入。",
   "Keep this upload as important": "将本次上传标记为重要并保留",
   "Windows only. Keep encrypted copies of the original and initial processed file outside routine cleanup. The working file remains unencrypted. No separate backup or self-service deletion yet.": "仅支持 Windows。原件和首次处理版本会加密归档，排除常规清理。工作文件仍未加密。目前没有独立备份或自助删除功能。",
   "Original and initial processed file verified locally. Keep your own backup.": "已在本地核验原件和首次处理版本。请另行备份。",
