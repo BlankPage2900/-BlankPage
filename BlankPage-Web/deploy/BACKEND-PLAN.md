@@ -1,6 +1,32 @@
 # BlankPage · Cloudflare 后端接入方案
 
-2026-12-14 · 仅规划。现有 blankpage Worker 与静态资源保持不变。本次不启用付费服务、不发布、不迁移资料。
+> 当前正式部署请遵循 [Architecture B](V0-DEPLOYMENT.md)。下文保留历史方案和独立 D1 试验记录。正式 Worker 仅负责 API，未配置后端时默认返回服务不可用。
+
+2026-12-14 · 已新增独立聊天试验版。现有 blankpage Worker 与静态资源保持不变。本次不启用付费服务、不发布、不迁移资料。
+
+## Cloudflare 聊天试验版
+
+正式配置继续使用 wrangler.jsonc。wrangler.pilot.jsonc 单独指向 src/pilot.ts，未绑定域名或数据库。试用入口已改用独立 D1 身份，见 [D1 试用操作说明](D1-PILOT.md)。此版本未经测试。只有 pilot 构建的 Frank 对话页和 Miru 聊天页显示单次发送入口。课程页仍为草稿。注册保持关闭。
+
+在 BlankPage-Web 目录使用 Node 22.22 和现有前端依赖进行本地检查。
+
+```powershell
+node deploy/pilot.mjs
+node --experimental-strip-types --test deploy/chat.test.mjs deploy/review.test.mjs
+Push-Location frontend
+node node_modules/typescript/bin/tsc --noEmit
+node node_modules/vite/bin/vite.js build --mode pilot --outDir ../deploy/.wrangler/chat-assets --emptyOutDir
+Pop-Location
+```
+
+pilot.mjs 从仓库的两个 SKILL.md 生成 Worker 专用指令。角色内容变动后重新构建。使用 Wrangler 前进入 deploy 目录。禁止把指令包、密钥或 .env 放入静态目录。
+
+### 未完成的云端依赖
+
+- D1 试用入口忽略 API_ORIGIN，不代理 Python 业务或迁移工程账号。原先的 Python 身份方案仅作备选，需要受信 HTTPS 后端和 /api/session/chat 授权检查，不应混用两种身份。
+- CHAT_DB 须绑定独立 D1。chat.sql 仅定义配额表，不提供云端账户。默认无记录即拒绝，试验上限为每账号每 UTC 日 10 次，属于本地设计参数。按账号原子预扣，发送失败也占一次。停用账号时应移除对应配额记录。上线前仍需确定总预算、账号生命周期和额度策略。
+- GEMINI_API_KEY_MAIN 仅作为 Worker Secret。每次请求向 Google 发送当前文本和角色指令，不发送附件、账号或聊天历史。上线前还须核实供应商留存、费用和用户告知。
+- 本地通过模拟 HTTP 和 SQLite 验证，云端 D1、Worker 运行时、真实跨服务会话与 Gemini 联调尚未验证。独立试验不更改正式流量。停用时撤销试验入口与密钥绑定，不恢复已清理数据。
 
 ## Free 账户首选方案
 

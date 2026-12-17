@@ -18,7 +18,7 @@ Node 22.22.0、Vite 7.3.8、Wrangler 4.173.1。TypeScript 检查和构建通过�
 node --experimental-strip-types --test review.test.mjs
 Push-Location ../frontend
 node node_modules/typescript/bin/tsc --noEmit
-node node_modules/vite/bin/vite.js build --outDir ../deploy/.wrangler/review-assets
+node node_modules/vite/bin/vite.js build --mode review --outDir ../deploy/.wrangler/review-assets
 Pop-Location
 wrangler deploy --config wrangler.review.jsonc --dry-run
 ```

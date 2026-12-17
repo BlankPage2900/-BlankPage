@@ -111,7 +111,8 @@ export function useSession(preview: boolean) {
       const result = await request('POST', signal, JSON.stringify({ username: username.trim(), password }))
       if ([401, 403, 422].includes(result.status)) {
         const message = result.status === 403 ? 'Sign-in is not permitted from this site.' :
-          result.status === 422 ? 'Check the username and password fields.' : 'Incorrect username or password.'
+          result.status === 422 ? 'Check the username and password fields.' :
+          import.meta.env.MODE === 'pilot' ? 'Incorrect username or pilot code.' : 'Incorrect username or password.'
         setState({ phase: 'guest', message })
         return
       }
@@ -198,8 +199,9 @@ export function Login({ session, back }: { session: Session; back: () => void })
   }
   return <div className="entry-form">
     <form onSubmit={submit} aria-busy={busy}>
+      {import.meta.env.MODE === 'pilot' && <p>{t('Pilot accounts only. Use your 64-character code. Public registration is closed.')}</p>}
       <label>{t("Username")}<input name="username" autoComplete="username" required maxLength={100} disabled={busy} /></label>
-      <label>{t("Password")}<input name="password" ref={password} type="password" autoComplete="current-password"
+      <label>{t(import.meta.env.MODE === 'pilot' ? 'Pilot access code' : 'Password')}<input name="password" ref={password} type="password" autoComplete="current-password"
         required maxLength={256} disabled={busy} /></label>
       {session.message && <p role="alert">{t(session.message)}</p>}
       <button disabled={busy} type="submit">{t(busy ? 'Signing in…' : 'Login')}</button>

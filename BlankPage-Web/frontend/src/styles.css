@@ -366,6 +366,13 @@ output span { color: #595959; }
   border: 1px solid; border-radius: .5rem; color: inherit;
 }
 .mode-dialog:modal { margin: auto; }
+[data-screen="terms"] .mode-dialog { width: min(46rem, 94vw); max-height: 90dvh; padding: clamp(.75rem, 3vw, 1.75rem); }
+.policy-controls { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.policy-controls .setting-row { flex: 1; }
+.policy-controls button { min-height: 44px; }
+.policy-controls [aria-pressed="true"] { text-decoration: underline; text-underline-offset: .3em; }
+.policy-text { overflow: auto; overscroll-behavior: contain; min-height: 5rem; line-height: 1.65; overflow-wrap: anywhere; }
+.policy-text h3 { margin-top: 1.25rem; }
 .mode-dialog[open] { display: flex; flex-direction: column; }
 .mode-dialog::backdrop { background: rgb(0 0 0 / 35%); }
 /* M06-A: entry only. Native close removes the modal and backdrop immediately. */

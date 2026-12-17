@@ -103,6 +103,17 @@ def read_session(request: Request):
     return response(current_user(request))
 
 
+def chat_session(request: Request):
+    from engineering_permissions import get_permissions
+    owner = current_user(request)["user_id"]
+    settings = get_permissions(owner)
+    # The pilot cannot consume engineering approvals. Fail closed for those accounts.
+    if ("gemini_text" not in settings["authorized_external_tools"]
+            or settings["operations"].get("gemini_text") != "Automatic"):
+        raise ApiError(403, "External tool access denied.")
+    return response({"user_id": owner, "chat": True})
+
+
 def end_session(request: Request):
     require_origin(request)
     token = request.cookies.get(COOKIE)
@@ -120,5 +131,6 @@ routes = [
     Route("/api/accounts", create_account, methods=["POST"]),
     Route("/api/session", start_session, methods=["POST"]),
     Route("/api/session", read_session),
+    Route("/api/session/chat", chat_session),
     Route("/api/session", end_session, methods=["DELETE"]),
 ]

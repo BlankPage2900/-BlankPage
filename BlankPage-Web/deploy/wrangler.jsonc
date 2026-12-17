@@ -2,9 +2,7 @@
   "name": "blankpage-web",
   "main": "src/worker.ts",
   "compatibility_date": "2026-12-11",
-  "assets": {
-    "directory": "../frontend/dist",
-    "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
-  }
+  // Bind the approved hostname's API paths at cutover. No public fallback URL.
+  "workers_dev": false,
+  "preview_urls": false
 }

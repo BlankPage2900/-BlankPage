@@ -538,7 +538,7 @@ async function checkSidebarTouch(page, origin, baseline) {
       if (!baseline) assert.ok(stats.min >= 44, JSON.stringify(stats))
       assert.equal(stats.overflow, 0)
       const tracker = page.locator('.app-sidebar .task-tracker')
-      const initialTracker = await tracker.boundingBox()
+      const initialTracker = await tracker.count() ? await tracker.boundingBox() : null
       await toggle.tap()
       await page.locator('.sidebar-toggle[aria-expanded="false"]').waitFor()
       assert.equal(await page.locator('.app-sidebar').isVisible(), false)
@@ -638,11 +638,11 @@ async function check(page, touch = false, baseline = false) {
   await page.reload()
   assert.equal(await draft.inputValue(), '')
   await open('mode')
-  for (const id of ['header-creator-dialog', 'open-creator-dialog']) {
-    await page.locator('#' + id).click()
-    await click('Cancel')
-    await focus(id)
-  }
+  // Preferences use the in-page launcher. The header was exercised on Conversation.
+  assert.equal(await page.locator('#header-creator-dialog').count(), 0)
+  await page.locator('#open-creator-dialog').click()
+  await click('Cancel')
+  await focus('open-creator-dialog')
   await open('register')
   await click('Terms & Conditions')
   await click('Close')
@@ -653,6 +653,10 @@ async function check(page, touch = false, baseline = false) {
     await page.setViewportSize({ width, height })
     await open('dataset')
     await click('Navigation')
+    for (const control of await page.locator('.masthead .platform-nav button:visible:enabled').all()) {
+      await page.keyboard.press('Tab')
+      assert.ok(await control.evaluate(el => el === document.activeElement))
+    }
     const count = await page.locator('.sidebar-destinations button:enabled').count()
     assert.ok(count >= 9)
     for (const key of ['Tab', 'Shift+Tab']) {

@@ -1,0 +1,7 @@
+# Offline ingress template only. Replace the reserved hostname after approval.
+# Keep the actual named tunnel ID and credential path in private service config.
+ingress:
+  - hostname: tunnel.invalid
+    path: ^/api/.*
+    service: http://127.0.0.1:8000
+  - service: http_status:404

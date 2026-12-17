@@ -73,7 +73,8 @@ def check_configuration(agent: Agent) -> None:
     raise GeminiConfigurationError(f"{agent.value} Gemini client cleanup failed.")
 
 
-def generate_content(agent: Agent, *, model: str, contents: str) -> types.GenerateContentResponse:
+def generate_content(agent: Agent, *, model: str, contents: str,
+                     character: str = "") -> types.GenerateContentResponse:
     """Use a fresh client per authorized call. Agent identity comes from backend code."""
     client = _client(agent)
     failure = GeminiRequestError(f"{agent.value} Gemini request failed.")
@@ -81,7 +82,11 @@ def generate_content(agent: Agent, *, model: str, contents: str) -> types.Genera
         with client:
             result = client.models.generate_content(
                 model=model, contents=contents,
-                config=types.GenerateContentConfig(system_instruction=LANGUAGE_POLICY),
+                config=types.GenerateContentConfig(
+                    system_instruction=LANGUAGE_POLICY + ("\n\n" + character if character else ""),
+                    **({"http_options": types.HttpOptions(timeout=30000,
+                         retry_options=types.HttpRetryOptions(attempts=1))} if character else {}),
+                ),
             )
     except errors.APIError as error:
         reason = str(error).lower()

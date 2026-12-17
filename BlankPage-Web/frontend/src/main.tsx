@@ -2,6 +2,7 @@ import { useText, LanguageProvider, LanguageSwitch } from './language'
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import { PlatformScreen } from './PlatformScreen'
+import { PolicyReader } from './PolicyReader'
 import type { Project } from './ProjectViews'
 import type { GraphSettings } from './EngineeringViews'
 import { AccountEntry } from './PlatformViews'
@@ -173,7 +174,7 @@ function EntrySettings() {
 
 function App() {
   const t = useText()
-  const preview = new URLSearchParams(window.location.search).get('preview') === '1'
+  const preview = import.meta.env.MODE === 'review' && new URLSearchParams(window.location.search).get('preview') === '1'
   const session = useSession(preview)
   if (session.phase === 'checking' && !session.user)
     return <main className="platform-content" role="status">{t("Checking session…")}</main>
@@ -386,6 +387,13 @@ function Workspace({ session }: { session: Session }) {
 
   const sidebarLabel = t(compact ? 'Expand sidebar' : 'Collapse sidebar')
 
+  if (!entryPage && !signedIn && !preview) {
+    return <main className="platform-content">
+      <SessionPrompt session={session} signIn={() => go('sign-in')} />
+      <button type="button" onClick={() => go('welcome')}>{t("Welcome")}</button>
+    </main>
+  }
+
   function nav(items: readonly (readonly [Screen, string])[], label: string) {
     return (
       <nav className="platform-nav" aria-label={t(label)}>
@@ -553,9 +561,7 @@ function Workspace({ session }: { session: Session }) {
                     onCancel={event => { event.preventDefault(); back() }}>
                     <h2 id="screen-title">{t(title)}</h2>
                     {screen === 'terms' ? (
-                      <><p lang="en">Terms have not yet been published. Registration is unavailable.</p>
-                        <p lang="zh">条款尚未发布，注册暂未开放。</p>
-                        <button className="compact-button" type="button" onClick={back}>{t("Close")}</button></>
+                      <PolicyReader close={back} />
                     ) : (
                       <>
                         <p>{t("Switch to Miru’s workspace to use the Creator Mode tools.")}</p>

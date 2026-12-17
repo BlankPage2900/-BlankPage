@@ -2,6 +2,9 @@ import { createContext, useContext, useLayoutEffect, useState, type ReactNode } 
 
 // Source strings are fixed UI copy. Never translate names, identifiers or user data.
 const zh: Record<string, string> = {
+  "Pilot accounts only. Use your 64-character code. Public registration is closed.": "仅限试用账号。请使用 64 位登录码，公开注册暂未开放。",
+  "Pilot access code": "试用登录码",
+  "Incorrect username or pilot code.": "用户名或试用登录码错误。",
   "Enter a finite, non-negative temperature in kelvin.": "请输入大于或等于零的有限温度值，单位为 K。",
   "No Varshni parameters for this material and valley.": "此材料和能谷没有可用的 Varshni 参数。",
   "The calculation did not produce a finite value.": "计算结果无效，请检查输入。",
@@ -534,6 +537,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     try { localStorage.setItem(key, next) } catch { /* Keep the in-memory choice. */ }
   }
   return <LanguageContext.Provider value={{ language, change }}>{children}</LanguageContext.Provider>
+}
+
+export function useLanguage() {
+  return useContext(LanguageContext)!.language
 }
 
 export function LanguageSwitch() {

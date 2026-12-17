@@ -1,4 +1,5 @@
 import { useText } from './language'
+import { sandbox, TestComposer, TestRegister } from './TestTools'
 import { useState, type ReactNode } from 'react'
 import { getMaterials } from './analyzerApi'
 import { curriculum } from './curriculum'
@@ -16,6 +17,7 @@ export function Unavailable({ children }: { children: ReactNode }) {
 export function AccountEntry({ register, go }: { register: boolean; go: Navigate }) {
   const t = useText()
   const [mismatch, setMismatch] = useState(false)
+  if (sandbox && register) return <TestRegister go={go} />
   return (
     <div className="entry-form">
       <p className="tool-description"><span lang="zh">空白</span> Blank Page</p>
@@ -61,9 +63,9 @@ function Conversation({ history, children }: { history: ReactNode; children: Rea
   )
 }
 
-export type Draft = { draft: string; setDraft: (value: string) => void }
+export type Draft = { draft: string; setDraft: (value: string) => void; pilot?: ReactNode }
 
-export function Frank({ chapterId, draft, setDraft }: Draft & { chapterId?: string }) {
+export function Frank({ chapterId, draft, setDraft, pilot }: Draft & { chapterId?: string }) {
   const t = useText()
   const chapter = chapters.find(([id]) => id === chapterId)
 
@@ -87,18 +89,19 @@ export function Frank({ chapterId, draft, setDraft }: Draft & { chapterId?: stri
         ) : null}
       </>
     }>
-      <Composer label={t("Ask Frank something")} draft={draft} setDraft={setDraft}
-        notice={t(chapter ? 'Draft only. Replies, attachments and progress saving are unavailable.' : 'Draft only. Sending and attachments are unavailable.')} />
+      {pilot ?? <Composer label={t("Ask Frank something")} draft={draft} setDraft={setDraft}
+        notice={t(chapter ? 'Draft only. Replies, attachments and progress saving are unavailable.' : 'Draft only. Sending and attachments are unavailable.')} />}
     </Conversation>
   )
 }
 
-function Composer({ label, draft, setDraft, notice }: {
-  label: string; notice: string
+function Composer({ label, draft, setDraft, notice, agent = 'Frank' }: {
+  label: string; notice: string; agent?: 'Frank' | 'Miru'
 } & Draft) {
   const t = useText()
   return (
     <>
+      {sandbox ? <TestComposer {...{label,draft,setDraft,agent}} /> : <>
       <p className="availability" id="draft-notice">{t(notice)}</p>
       <div className="composer">
         <button type="button" disabled>{t("Attach")}</button>
@@ -106,24 +109,25 @@ function Composer({ label, draft, setDraft, notice }: {
           rows={1} value={draft} onChange={(event) => setDraft(event.target.value)} />
         <button type="button" disabled>{t("Send")}</button>
       </div>
+      </>}
     </>
   )
 }
 
-export function MiruChat({ openPlanning, draft, setDraft }: Draft & { openPlanning: () => void }) {
+export function MiruChat({ openPlanning, draft, setDraft, pilot }: Draft & { openPlanning: () => void }) {
   const t = useText()
   const [consent, setConsent] = useState(false)
   return (
     <Conversation history={<><p className="conversation-intro">{t("Coordinate engineering work with Miru.")}</p><Action onClick={openPlanning}>{t("Task Planning")}</Action></>}>
-      {consent ? (
-        <Composer label={t("Ask Miru about your engineering work")} draft={draft} setDraft={setDraft}
+      {pilot ?? (consent || sandbox ? (
+        <Composer agent="Miru" label={t("Ask Miru about your engineering work")} draft={draft} setDraft={setDraft}
           notice={t("Draft only. Sending and attachments are unavailable.")} />
       ) : (
         <>
           <Unavailable>{t("Sending and attachments are unavailable. You can draft a message locally.")}</Unavailable>
           <button type="button" onClick={() => setConsent(true)}>{t("Enable local draft")}</button>
         </>
-      )}
+      ))}
     </Conversation>
   )
 }

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:d1": "npm run build -- --mode pilot --outDir ../deploy/.wrangler/chat-assets --emptyOutDir && node ../deploy/local-d1.mjs",
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {

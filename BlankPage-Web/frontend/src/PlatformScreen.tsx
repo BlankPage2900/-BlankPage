@@ -1,4 +1,5 @@
 import { LanguageSwitch, useText } from './language'
+import { PilotComposer } from './PilotComposer'
 import { AccountEntry, Action, ApiManagement, type Draft, Frank, MiruChat, Unavailable } from './PlatformViews'
 import { Dataset, type GraphProps, Graphs, Models, Plan, Prediction } from './EngineeringViews'
 import { CreateProject, type Project, WorkspaceDirectory } from './ProjectViews'
@@ -30,11 +31,24 @@ export function PlatformScreen({ session, screen, composer, currentProject, sele
   mode: string
 }) {
   const t = useText()
+  if (import.meta.env.MODE === 'pilot' && session.phase === 'active' && session.user &&
+      (screen === 'conversation' || screen === 'miru-chat')) {
+    const agent = screen === 'conversation' ? 'Frank' : 'Miru'
+    composer = {...composer, pilot: <PilotComposer key={session.user.user_id + agent}
+      {...composer} owner={session.user.user_id} agent={agent} expire={session.expired} />}
+  }
   if (screen.startsWith('course-')) return <Frank {...composer} chapterId={screen.slice(7)} />
 
   switch (screen) {
     case 'welcome':
-      return <><p>{t("一个平台，一片天空，一张白纸。")}</p><div className="text-actions"><Action onClick={() => go('register')}>{t("Register")}</Action><Action onClick={() => go('sign-in')}>{t("Login")}</Action></div><Action onClick={() => go(frank)}>{t("Open Frank")}</Action></>
+      return <>
+        <p>{t("一个平台，一片天空，一张白纸。")}</p>
+        <div className="text-actions">
+          <Action onClick={() => go('register')}>{t("Register")}</Action>
+          <Action onClick={() => go('sign-in')}>{t("Login")}</Action>
+        </div>
+        <Action id="welcome-terms" onClick={() => go('terms')}>{t("Terms & Conditions")}</Action>
+      </>
     case 'sign-in':
       if (session.preview) return <AccountEntry register={false} go={go} />
       if (session.phase === 'active') return <><p>{t("Signed in as")} {session.user?.username}</p>

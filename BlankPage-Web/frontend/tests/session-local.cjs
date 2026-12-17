@@ -51,6 +51,19 @@ async function run() {
     assert.deepEqual(calls, ['GET /api/session'])
     await page.goto(origin + '/')
     await page.locator('[data-screen="welcome"]').waitFor()
+    assert.equal(await button('Open Frank').count(), 0)
+    await button('Terms & Conditions').click()
+    const policy = page.locator('dialog[open] article')
+    await policy.getByText('4. Data retention and cleanup').waitFor()
+    assert.equal(await policy.locator('h3').count(), 8)
+    await page.locator('dialog[open] .language-switch').click()
+    await policy.getByText('4. 资料保存与清理').waitFor()
+    await button('隐私说明').click()
+    await policy.getByText(/删除请求渠道/).waitFor()
+    await page.locator('dialog[open] .language-switch').click()
+    await button('Close').click()
+    await page.locator('[data-screen="welcome"]').waitFor()
+    assert.ok(await page.locator('#welcome-terms').evaluate(el => document.activeElement === el))
     await button('Register').click()
     assert.ok(await button('Register').isDisabled())
     await page.goBack()
@@ -550,7 +563,7 @@ async function run() {
     const consent = page.getByRole('checkbox')
     assert.equal(await consent.isChecked(), false)
     await button('Terms & Conditions').click()
-    await page.getByText('条款尚未发布，注册暂未开放。').waitFor()
+    await page.getByText('Terms have not yet been published. Registration is unavailable.').waitFor()
     await button('Close').click()
     await page.getByLabel('Username', {exact:true}).fill('PreviewOnly')
     await page.getByLabel('Password', {exact:true}).fill('sample-only')
@@ -560,6 +573,15 @@ async function run() {
     await page.getByLabel('Username', {exact:true}).press('Enter')
     assert.ok(await button('Register').isDisabled())
     console.log('PASS registration closed with complete form and checked agreement')
+    if (process.env.BP_REVIEW_BUILD !== '1') {
+      for (const route of ['conversation','course-prologue','miru-chat','settings']) {
+        await page.goto(origin + '/?preview=1#' + route)
+        await button('Sign in').waitFor()
+        assert.equal(await page.locator('.composer, .app-sidebar, .preview-bar').count(), 0)
+      }
+      console.log('PASS guest cannot open Frank, courses, Miru or settings through preview URL')
+      return
+    }
     const before = calls.length
     await page.goto(origin + '/?preview=1#task-panel')
     await page.getByText('Personal data is unavailable in preview.').waitFor()

@@ -105,6 +105,6 @@ The backend defaults to an ignored `backend/data/` directory. Set `BLANKPAGE_DAT
 | GET `/api/magazine` | Read published articles and approved shared fun facts. |
 | GET `/api/tasks`, `/api/tasks/{task_id}` | Read signed-in task records. This phase does not launch or control workers over HTTP. |
 
-Build the Python image using `backend/` as the Docker build context and run it behind an HTTPS origin. Build the frontend with `npm run build`. From `deploy/`, use Wrangler to set the Worker’s `API_ORIGIN` to that HTTPS origin and deploy. Set `BLANKPAGE_PUBLIC_ORIGIN` in the Python service to the exact public frontend origin, such as `https://blankpage.example`. This makes write requests verify the frontend origin and enables Secure session cookies. Local Vite uses the incoming localhost origin. The Worker serves the Vite build and forwards the allowlisted API routes on the same domain. See [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/).
+For production follow [Architecture B](deploy/V0-DEPLOYMENT.md). Render hosts the frontend. Cloudflare routes same-origin API requests through Access and a named tunnel to the protected Windows gateway. The development app:app entry point must stay disconnected from the tunnel.
 
 Before deploying the stateful workflows, provision durable account, project, job, and artifact storage. Exercise restart recovery and access isolation before enabling workspace operations. Keep runtime data and deployment secrets outside Git.

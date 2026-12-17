@@ -23,7 +23,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import worker from './src/worker.ts'
 globalThis.fetch = () => assert.fail('unexpected upstream')
-const request = (p,method='GET') => worker.fetch(new Request('https://example.invalid/api/'+p,{method}),{})
+const request = (p,method='GET') => worker.fetch(new Request('https://example.invalid/api/'+p,{method}),{PUBLIC_DEMO:'true'})
 const materials = await (await request('materials')).json()
 assert.equal(materials.length,12)
 let ok=0, rejected=0
