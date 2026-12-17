@@ -5,7 +5,7 @@ export const chapters = Object.entries(curriculum.CHAPTERS)
 export const screens = [
   ['welcome', 'Welcome', 'Entry'],
   ['sign-in', 'Log in', 'Entry'],
-  ['register', 'Create your account', 'Entry'],
+  ['register', 'Registration', 'Entry'],
   ['terms', 'Terms & Conditions', 'Entry'],
   ['conversation', 'Conversation', 'Frank'],
   ...chapters.map(([id, [title]]) => [`course-${id}`, title, 'Frank / Learning Mode'] as const),

@@ -64,7 +64,7 @@ export function TaskTracker({ feed, preview, selected, openTask }: {
       {(preview || feed?.state === 'ready') && <span>{rows.length}</span>}
     </div>
     <div className="tracker-body">
-      {preview && <small>{t('Sample tasks · Preview only')}</small>}
+      {preview && <small>{t('Example tasks')}</small>}
       {rows.length ? <ul>{rows.map(task => {
         const label = <><strong>{task.title}</strong><span>{t(task.status)}</span></>
         return <li key={task.task_id} data-running={task.status === 'Running'}>

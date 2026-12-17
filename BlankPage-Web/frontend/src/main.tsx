@@ -306,6 +306,7 @@ function Workspace({ session }: { session: Session }) {
     if (confirmed) window.history.replaceState(nextEntry, '', locationHash(destination))
     else window.history.pushState(nextEntry, '', locationHash(destination))
     show(nextEntry, true)
+    if (next === 'sign-in' && session.phase === 'failed') void session.retry()
   }
 
   function returnTo(destination: Destination) {
@@ -324,7 +325,7 @@ function Workspace({ session }: { session: Session }) {
 
   function back() {
     const fallback = screen === 'terms' ? destinationFor('register', creator) :
-      screen === 'sign-in' ? destinationFor('welcome', false) :
+      (screen === 'sign-in' || screen === 'register') ? destinationFor('welcome', false) :
       screen === 'task-details' ? destinationFor('task-panel', creator) : modeHome
     returnTo(entry.trail.at(-1) ?? fallback)
   }
@@ -423,7 +424,7 @@ function Workspace({ session }: { session: Session }) {
         content.current?.focus()
       }}>{t("Skip to main content")}</a>
       {preview && (
-        <aside className="preview-bar" aria-label={t("Presentation Preview")}>
+        <aside className="preview-bar" aria-label={t("Product tour")}>
           <div>
             <strong aria-live={playing ? 'off' : 'polite'}>{frameIndex + 1} / {screens.length} · {t(title)}</strong>
             <p id="preview-instructions">{t(reducedMotion
@@ -450,7 +451,7 @@ function Workspace({ session }: { session: Session }) {
               aria-describedby="preview-instructions"
               title={reducedMotion ? t('Playback disabled for reduced motion') : undefined}
               onClick={() => setPlaying(!playing)}>{t(playing ? 'Pause' : 'Play')}</button>
-            <a className="text-button" href="./">{t("Exit preview")}</a>
+            <a className="text-button" href="./">{t("Exit tour")}</a>
           </div>
         </aside>
       )}
@@ -580,7 +581,7 @@ function Workspace({ session }: { session: Session }) {
                   {screen === 'welcome' ? <><span lang="zh">空白</span> Blank Page</> : t(title)}
                 </h2>}
                 {(screen === 'register' || screen === 'terms') &&
-                  <div hidden={screen !== 'register'}><AccountEntry register go={go} /></div>}
+                  <div hidden={screen !== 'register'}><AccountEntry register go={go} back={back} /></div>}
                 {authenticated && currentProject && projectLinks.some(([id]) => id === projectTool) &&
                   <p className="current-project">{t("Current project:")} {currentProject.name}</p>}
                 {!authenticated && (screen === 'task-panel' || screen === 'task-details') &&

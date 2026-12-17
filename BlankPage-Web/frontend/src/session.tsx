@@ -112,7 +112,7 @@ export function useSession(preview: boolean) {
       if ([401, 403, 422].includes(result.status)) {
         const message = result.status === 403 ? 'Sign-in is not permitted from this site.' :
           result.status === 422 ? 'Check the username and password fields.' :
-          import.meta.env.MODE === 'pilot' ? 'Incorrect username or pilot code.' : 'Incorrect username or password.'
+          import.meta.env.MODE === 'pilot' ? 'Incorrect username or access code.' : 'Incorrect username or password.'
         setState({ phase: 'guest', message })
         return
       }
@@ -172,7 +172,7 @@ export type Session = ReturnType<typeof useSession>
 
 export function SessionPrompt({ session, signIn }: { session: Session; signIn: () => void }) {
   const t = useText()
-  if (session.preview) return <p>{t("Personal data is unavailable in preview.")}</p>
+  if (session.preview) return <p>{t("Personal data is hidden.")}</p>
   if (session.phase === 'checking') return <p role="status">{t("Checking session…")}</p>
   if (session.phase === 'failed') return <>
     <p role="alert">{t(session.message ?? 'Unable to check your session.')}</p>
@@ -199,9 +199,9 @@ export function Login({ session, back }: { session: Session; back: () => void })
   }
   return <div className="entry-form">
     <form onSubmit={submit} aria-busy={busy}>
-      {import.meta.env.MODE === 'pilot' && <p>{t('Pilot accounts only. Use your 64-character code. Public registration is closed.')}</p>}
+      {import.meta.env.MODE === 'pilot' && <p>{t('Use your 64-character access code.')}</p>}
       <label>{t("Username")}<input name="username" autoComplete="username" required maxLength={100} disabled={busy} /></label>
-      <label>{t(import.meta.env.MODE === 'pilot' ? 'Pilot access code' : 'Password')}<input name="password" ref={password} type="password" autoComplete="current-password"
+      <label>{t(import.meta.env.MODE === 'pilot' ? 'Access code' : 'Password')}<input name="password" ref={password} type="password" autoComplete="current-password"
         required maxLength={256} disabled={busy} /></label>
       {session.message && <p role="alert">{t(session.message)}</p>}
       <button disabled={busy} type="submit">{t(busy ? 'Signing in…' : 'Login')}</button>

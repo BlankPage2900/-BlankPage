@@ -19,7 +19,7 @@ export function TestRegister({go}: {go: Navigate}) {
   const [busy, wait] = useState(false)
   const [error, show] = useState('')
   return <div className="entry-form">
-    <p>{zh ? '仅限本机测试。请使用虚构资料，服务结束后清除。条款为草稿。' : 'Local test only. Use fictional details. Data clears when the server shuts down normally. Terms are a draft.'}</p>
+    <p>{zh ? '请使用虚构资料，本机服务正常关闭时会清除资料。条款为草稿。' : 'Use fictional details. Data clears when the server shuts down normally. Terms are a draft.'}</p>
     <form onSubmit={async e => {
       e.preventDefault()
       const data = new FormData(e.currentTarget)
@@ -37,7 +37,7 @@ export function TestRegister({go}: {go: Navigate}) {
       <label>{t('Password')}<input name="password" required type="password" maxLength={256} autoComplete="new-password" /></label>
       <label>{t('Confirm password')}<input name="confirm" required type="password" autoComplete="new-password" /></label>
       <button type="button" onClick={()=>go('terms')}>{t('Terms & Conditions')}</button>
-      <label className="check-field"><input required name="agreed" type="checkbox" />{zh ? '我已阅读草稿，仅创建测试账号。' : 'I reviewed the draft and am creating a test account only.'}</label>
+      <label className="check-field"><input required name="agreed" type="checkbox" />{zh ? '我已阅读草稿，仅创建本机账号。' : 'I reviewed the draft and am creating a local account only.'}</label>
       {error && <p role="alert">{error}</p>}
       <button disabled={busy}>{t('Register')}</button>
     </form>
@@ -76,7 +76,7 @@ export function TestComposer({label,agent,draft,setDraft}: Draft & {label:string
   }
   async function send() {
     const attachment = file.current?.files?.[0]
-    if (attachment && attachment.size > 4096) return show(zh ? '请选用 4 KB 以内的测试文件。' : 'Choose a test file up to 4 KB.')
+    if (attachment && attachment.size > 4096) return show(zh ? '请选用 4 KB 以内的非敏感文件。' : 'Choose a non-sensitive file up to 4 KB.')
     wait(true)
     show('')
     try {
@@ -93,15 +93,15 @@ export function TestComposer({label,agent,draft,setDraft}: Draft & {label:string
   }
   return <>
     {reply && <div role="log" tabIndex={0} style={{maxHeight:'28dvh',overflow:'auto',whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{reply}</div>}
-    <p className="availability">{live ? (zh ? 'Gemini 只接收本次文字和角色指令。附件仅本机测试，最多 4 KB。' : 'Gemini gets this message and role instructions only. Files stay local, up to 4 KB.') :
-      zh ? '本机收件测试，无 AI 回复。仅用测试文件，最多 4 KB。' : 'Local receipt only. No AI reply. Test files up to 4 KB.'}</p>
+    <p className="availability">{live ? (zh ? 'Gemini 只接收本次文字和角色指令。附件仅保留在本机，最多 4 KB。' : 'Gemini gets this message and role instructions only. Files stay local, up to 4 KB.') :
+      zh ? '仅本机接收，无 AI 回复。仅用非敏感文件，最多 4 KB。' : 'Local receipt only. No AI reply. Non-sensitive files up to 4 KB.'}</p>
     <div role="status">{receipt}</div>
     {name && <button disabled={busy} onClick={()=>{select(''); if(file.current) file.current.value=''}}>{name} ×</button>}
     <div className="composer">
       <button disabled={busy} onClick={()=>file.current?.click()}>{t('Attach')}</button>
       <input hidden type="file" ref={file} onChange={e=>select(e.target.files?.[0]?.name || '')}/>
       <textarea disabled={busy} rows={1} aria-label={label} placeholder={label} maxLength={1000} value={draft} onChange={e=>setDraft(e.target.value)}/>
-      <button disabled={busy || (!draft.trim() && !name)} onClick={send}>{live ? (zh ? '本机测试' : 'Local test') : busy ? '…' : t('Send')}</button>
+      <button disabled={busy || (!draft.trim() && !name)} onClick={send}>{busy ? '…' : t('Send')}</button>
     </div>
     {live && <button disabled={busy || !!name || !draft.trim()} onClick={ask}>{busy ? '…' : zh ? '发送给 Gemini' : 'Send to Gemini'}</button>}
   </>

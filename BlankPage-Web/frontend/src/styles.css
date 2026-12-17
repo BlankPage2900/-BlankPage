@@ -486,6 +486,7 @@ output span { color: #595959; }
     transition: border-color 120ms ease-out;
   }
 }
+.entry-form input:disabled,
 button:disabled { background: #eee; border-color: #d6d6d6; color: #626262; cursor: not-allowed; }
 button:not(:disabled):hover { filter: brightness(.94); }
 button:focus-visible { outline-offset: 2px; }

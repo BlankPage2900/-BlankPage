@@ -43,7 +43,7 @@ export function PolicyReader({ close }: { close: () => void }) {
           onClick={() => select(index)}>{name}</button>)}
     </div>
     <article key={selected} className="policy-text" tabIndex={0} aria-label={title}>
-      <p><strong>{lang === 'zh' ? '条款尚未发布，注册暂未开放。' : 'Terms have not yet been published. Registration is unavailable.'}</strong></p>
+      <p><strong>{lang === 'zh' ? '条款尚未发布。' : 'Terms have not yet been published.'}</strong></p>
       {paragraphs(source)}
     </article>
   </>

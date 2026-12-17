@@ -14,36 +14,25 @@ export function Unavailable({ children }: { children: ReactNode }) {
   return <p className="availability">{children}</p>
 }
 
-export function AccountEntry({ register, go }: { register: boolean; go: Navigate }) {
+export function AccountEntry({ register, go, back }: { register: boolean; go: Navigate; back: () => void }) {
   const t = useText()
-  const [mismatch, setMismatch] = useState(false)
   if (sandbox && register) return <TestRegister go={go} />
   return (
     <div className="entry-form">
-      <p className="tool-description"><span lang="zh">空白</span> Blank Page</p>
-      <Unavailable>{register
-        ? <>Registration is unavailable. Preview only. Use sample details. <span lang="zh">注册暂未开放。仅供预览，请勿填写真实资料。</span></>
-        : 'Login is unavailable. Preview only. Use sample details.'}</Unavailable>
-      <form onSubmit={event => event.preventDefault()} onInput={event => {
-        if (!register) return
-        const fields = event.currentTarget.querySelectorAll<HTMLInputElement>('input[type="password"]')
-        setMismatch(!!fields[1].value && fields[0].value !== fields[1].value)
-      }}>
-        <label>{t("Username")}<input placeholder={t("Enter username")} autoComplete="username" required /></label>
-        <label>{t("Password")}<input placeholder={t("Enter password")} type="password" autoComplete={register ? 'new-password' : 'current-password'} required /></label>
+      <form onSubmit={event => event.preventDefault()}>
+        <label>{t("Username")}<input disabled placeholder={t("Enter username")} autoComplete="username" /></label>
+        <label>{t("Password")}<input disabled placeholder={t("Enter password")} type="password" autoComplete={register ? 'new-password' : 'current-password'} /></label>
         {register && <>
-          <label>{t("Confirm password")}<input type="password" autoComplete="new-password" required
-            aria-invalid={mismatch} aria-describedby={mismatch ? 'password-help' : undefined} /></label>
-          {mismatch && <p role="alert" id="password-help">{t("Passwords do not match. Enter the same password in both fields.")}</p>}
+          <label>{t("Confirm password")}<input disabled type="password" autoComplete="new-password" /></label>
           <Action id="open-terms" onClick={() => go('terms')}>{t("Terms & Conditions")}</Action>
-          <label className="check-field"><input type="checkbox" required /> {t("I have read and agree to the Terms & Conditions.")}</label>
+          <label className="check-field"><input disabled type="checkbox" /> {t("I have read and agree to the Terms & Conditions.")}</label>
         </>}
-        <button disabled type="submit">{t(register ? 'Register' : 'Login')}</button>
+        <button disabled type="submit">{t(register ? 'Registration closed' : 'Login')}</button>
       </form>
       <div className="text-actions">
         <span>{t(register ? 'Already have an account?' : 'New to Blank Page?')}</span>
         <Action onClick={() => go(register ? 'sign-in' : 'register')}>{t(register ? 'Sign In' : 'Register')}</Action>
-        <Action onClick={() => go('welcome')}>{t("Back")}</Action>
+        <Action onClick={back}>{t("Back")}</Action>
       </div>
     </div>
   )
@@ -87,7 +76,7 @@ export function Frank({ chapterId, draft, setDraft, pilot, progress, turns, reme
           <details className="workspace-detail">
             <summary>{t("Recent conversations")}</summary>
             <Action onClick={() => setDraft('')}>{t("New Conversation")}</Action>
-            <Unavailable>{t("Conversation history requires Frank’s session service.")}</Unavailable>
+            <Unavailable>{t("Conversation history is unavailable.")}</Unavailable>
           </details>
         )}
         {chapter ? (
@@ -100,7 +89,7 @@ export function Frank({ chapterId, draft, setDraft, pilot, progress, turns, reme
       </>
     }>
       {pilot ?? <Composer label={t("Ask Frank something")} draft={draft} setDraft={setDraft}
-        notice={t(chapter ? 'Draft only. Replies, attachments and progress saving are unavailable.' : 'Draft only. Sending and attachments are unavailable.')} />}
+        notice={t(chapter ? 'You can write a draft here. Progress won’t be saved.' : 'You can draft a message here. Sending is disabled.')} />}
     </Conversation>
   )
 }
@@ -131,7 +120,7 @@ export function MiruChat({ openPlanning, draft, setDraft, pilot, turns, remember
     <Conversation history={<><p className="conversation-intro">{t("Coordinate engineering work with Miru.")}</p><Action onClick={openPlanning}>{t("Task Planning")}</Action><Transcript {...{draft,setDraft,turns,remember}} /></>}>
       {pilot ?? (consent || sandbox ? (
         <Composer agent="Miru" label={t("Ask Miru about your engineering work")} draft={draft} setDraft={setDraft}
-          notice={t("Draft only. Sending and attachments are unavailable.")} />
+          notice={t("You can draft a message here. Sending is disabled.")} />
       ) : (
         <>
           <Unavailable>{t("Sending and attachments are unavailable. You can draft a message locally.")}</Unavailable>
@@ -170,7 +159,7 @@ export function ApiManagement({provider}:{provider?:ReactNode}) {
       </section>
       {provider ?? <section className="settings-group">
         <h3>{t("AI providers")}</h3>
-        <p>{t("Frank and Miru require server-side provider configuration. Provider management is pending.")}</p>
+        <p>{t("Provider settings are unavailable.")}</p>
       </section>}
     </>
   )

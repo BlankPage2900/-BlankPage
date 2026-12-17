@@ -4,13 +4,13 @@ English · [华文](disclaimer-zh.md) · [Privacy notice](privacy-en.md) · [Ser
 
 Policy v0 · 14 December 2026 · Unpublished review draft
 
-Welcome to BlankPage! We’re building a place to explore semiconductor concepts, organise engineering projects, analyse data and create charts. We hope you’ll try out new ideas here. Before you start, please take a moment to understand the limits of this test version.
+Welcome to BlankPage! Explore semiconductor concepts, organise engineering projects, analyse data and create charts.
 
 **AI can give a confident but incorrect answer or even invent a source. This is called an AI hallucination.** Before using a number, formula or quotation from an answer, follow the checks in section 4. Start with data you can replace and keep your own backup of important files.
 
-## 1. What the preview shows
+## 1. Example tasks and local drafts
 
-The preview lets you explore screens and workflows. A sample task marked “Running” in Miru’s Task Tracker does not actually train a model in the background. Frank’s chat box supports local drafts. In Miru, you first need to enable local drafts. Neither assistant currently sends your drafts to an AI service. Refreshing the page may erase them. The upload and chart features described below apply to test environments where you have access to a connected local service.
+An example task marked “Running” in Miru’s Task Tracker does not actually train a model in the background. Frank’s chat box supports local drafts. In Miru, you first need to enable local drafts. Local drafts are not sent to an AI service. Refreshing the page may erase them. The upload and chart features described below require access to a connected local service.
 
 ## 2. Outages and failed actions
 
@@ -20,13 +20,13 @@ For example, if the page stops responding after an upload, the server may have r
 
 ## 3. Saving, backing up and recovering files
 
-Keep your own copies of original files, edited versions and charts you need to deliver. The local Windows test version can create an encrypted local archive for new uploads marked “Important”. A “verified locally” message means only that the original and first processed version passed verification. It does not confirm an independent backup. There is no self-service restore option in the current interface. Do not rely on the archive to recover later edits. Device failure, a change of service account or a software update could make some data unreadable or impossible to recover.
+Keep your own copies of original files, edited versions and charts you need to deliver. On Windows, BlankPage can create an encrypted local archive for new uploads marked “Important”. A “verified locally” message means only that the original and first processed version passed verification. It does not confirm an independent backup. There is no self-service restore option in the current interface. Do not rely on the archive to recover later edits. Device failure, a change of service account or a software update could make some data unreadable or impossible to recover.
 
 If an assignment or project is due tomorrow, download your work today. Open it on your own device to check it and have a way to finish or submit it if BlankPage goes offline.
 
 ## 4. How to check AI answers
 
-Frank and Miru currently support local drafts only. If AI replies become available, here are three situations to check.
+When using AI replies, check these three situations.
 
 - **The assistant cites a paper.** Open the original and check the title, authors and relevant passage. If you cannot find the paper or it does not support the claim, mark the claim as unverified.
 - **The assistant gives a precise number.** Check the material, units and conditions against a textbook or original data sheet. Repeat the calculation independently. Asking the same assistant again does not verify the result.
@@ -50,6 +50,6 @@ Only upload materials you have permission to use. Follow your school, team or pr
 
 If something goes wrong, please tell us which page you were on, what you did, what you expected and what happened. Hide private details before sharing a screenshot.
 
-Thank you for trying BlankPage while it’s still growing. Your feedback helps us find problems and improve the experience.
+Your feedback helps us find problems and improve the experience.
 
 *If you suspect an AI hallucination, you can share the sentence in question and the original source you found when reporting it to us.*

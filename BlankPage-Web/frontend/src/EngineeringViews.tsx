@@ -28,7 +28,7 @@ export function Plan({ stage, draft, setDraft, go, back, returnToScreen }: Draft
         <Action onClick={() => go('plan-review')}>{t("Plan review")}</Action>
         <Action onClick={() => go('plan-status')}>{t("Plan status")}</Action>
       </div>
-      <Unavailable>{t("Drafting requires Gemini and project APIs. Approved plans require the task API.")}</Unavailable>
+      <Unavailable>{t("Plan generation and submission are unavailable.")}</Unavailable>
       <Action onClick={back}>{t("Back")}</Action>
     </>
   )
@@ -39,7 +39,7 @@ export function Plan({ stage, draft, setDraft, go, back, returnToScreen }: Draft
         <p>{t("A draft plan is required before steps can be reviewed or approved.")}</p>
         <div className="text-actions"><DisabledAction>{t("Approve and run plan")}</DisabledAction><DisabledAction>{t("Discard draft")}</DisabledAction></div>
       </section>
-      <Unavailable>{t("Plan validation, approval, and execution require the engineering task API.")}</Unavailable>
+      <Unavailable>{t("Plan review and execution are unavailable.")}</Unavailable>
       <Action onClick={() => returnToScreen('planning')}>{t("Back to task planning")}</Action>
     </>
   )
@@ -63,7 +63,7 @@ export function Plan({ stage, draft, setDraft, go, back, returnToScreen }: Draft
           {['Allow pause for revision', 'Keep original plan running', 'Draft revised plan', 'Approve revised plan and resume', 'Discard revision'].map((label) => <DisabledAction key={label}>{t(label)}</DisabledAction>)}
         </div>
       </details>
-      <Unavailable>{t("Execution controls, cancellation confirmation, revisions, and task artifacts require a connected task worker and persisted job state.")}</Unavailable>
+      <Unavailable>{t("Task controls and results are unavailable.")}</Unavailable>
       <Action onClick={back}>{t("Back")}</Action>
     </>
   )
@@ -105,7 +105,7 @@ export function Models({ stage, go, backToModels }: {
       <p>{t("Dataset version, target, features, and parameters appear when a training plan is prepared.")}</p>
       <div className="text-actions"><DisabledAction>{t("Confirm & Run")}</DisabledAction><Action onClick={backToModels}>{t("Back to Models")}</Action></div>
       <h3>{t("Model run results")}</h3>
-      <Unavailable>{t("Training, cancellation confirmation, validation metrics, and saved model history require the training API and worker.")}</Unavailable>
+      <Unavailable>{t("Training and model history are unavailable.")}</Unavailable>
     </>
   )
   return (
@@ -123,7 +123,7 @@ export function Models({ stage, go, backToModels }: {
         <Action onClick={() => go('training-review')}>{t("Training review and results")}</Action>
         {stage === 'models' && <Action onClick={() => go('bandgap-model')}>{t("Band-gap model run")}</Action>}
       </div>
-      <Unavailable>{t(stage === 'models' ? 'Training requires project datasets, model configuration, and a training worker.' : 'The band-gap model run requires Matminer data and the training worker.')}</Unavailable>
+      <Unavailable>{t(stage === 'models' ? 'Select a dataset and configure the model before training.' : 'Band gap training requires Matminer data.')}</Unavailable>
       {stage === 'bandgap-model' && <Action onClick={backToModels}>{t("Back to Models")}</Action>}
     </>
   )
@@ -140,7 +140,7 @@ export function Prediction({ go }: { go: Navigate }) {
         <MissingSelect label={t("Prediction dataset")} empty={t("No dataset service connected")} />
       </div>
       <DisabledAction>{t("Run dataset prediction")}</DisabledAction>
-      <Unavailable>{t("Predicted rows and validation metrics require a saved model and the prediction API.")}</Unavailable>
+      <Unavailable>{t("Save a model to use for predictions.")}</Unavailable>
       <Action onClick={() => go('analyzer')}>{t("Use the Varshni equation")}</Action>
     </>
   )

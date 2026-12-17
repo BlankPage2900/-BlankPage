@@ -20,7 +20,7 @@ Frank does not provide permanent learning memory. Ordinary conversations, tempor
 
 A private label restricts access only. An important label puts routine cleanup of the original upload and its designated processed version on hold. Original platform materials and explicitly designated essential data are also exempt. Uploading, confirming protection and confirming a backup are separate steps.
 
-In the local Windows test version, you can mark an individual new upload as important. The server then stores encrypted copies of the original and the first processed version in its local database and encrypts the working file for that upload. The service account can decrypt these files. Some metadata, ordinary uploads and older working files may remain in plain text. Changing the device or Windows service account may prevent decryption. Ordinary uploads and existing files do not automatically gain an archived original.
+On Windows, you can mark an individual new upload as important. The server then stores encrypted copies of the original and the first processed version in its local database and encrypts the working file for that upload. The service account can decrypt these files. Some metadata, ordinary uploads and older working files may remain in plain text. Changing the device or Windows service account may prevent decryption. Ordinary uploads and existing files do not automatically gain an archived original.
 
 Periodic cleanup, important-file protection, recovery and permanent deletion are still awaiting full acceptance. No deletion request channel has been announced. Keep your own backup and read the [retention and cleanup rules](en.md).
 

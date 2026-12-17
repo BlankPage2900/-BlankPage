@@ -499,9 +499,10 @@ async function checkTermsTouch(page, origin) {
         el.nextElementSibling.getBoundingClientRect().top >= rect.bottom
     }), 'Terms label overlaps another control at ' + width)
     const checkbox = label.locator('input')
-    for (const checked of [true, false]) {
-      await page.touchscreen.tap(box.x + 8, box.y + (checked ? 3 : box.height - 3))
-      assert.equal(await checkbox.isChecked(), checked)
+    assert.ok(await checkbox.isDisabled())
+    for (const top of [true, false]) {
+      await page.touchscreen.tap(box.x + 8, box.y + (top ? 3 : box.height - 3))
+      assert.equal(await checkbox.isChecked(), false)
     }
     console.log('PASS terms touch', width, box.height)
   }

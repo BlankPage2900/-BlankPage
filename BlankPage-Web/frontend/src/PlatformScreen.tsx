@@ -61,7 +61,7 @@ export function PlatformScreen({ session, screen, composer, currentProject, sele
         <Action id="welcome-terms" onClick={() => go('terms')}>{t("Terms & Conditions")}</Action>
       </>
     case 'sign-in':
-      if (session.preview) return <AccountEntry register={false} go={go} />
+      if (session.preview) return <AccountEntry register={false} go={go} back={back} />
       if (session.phase === 'active') return <><p>{t("Signed in as")} {session.user?.username}</p>
         <Action onClick={() => go('task-panel')}>{t("Open Task Panel")}</Action>
         <Action onClick={() => go('account')}>{t("Account")}</Action></>
@@ -72,7 +72,7 @@ export function PlatformScreen({ session, screen, composer, currentProject, sele
       return <Frank {...composer} />
     case 'magazine':
       if (live) return <><Magazine session={session}/><Action onClick={magazineBack}>{t('Back')}</Action></>
-      return <><section aria-label={t("Published articles")}><h3>{t("Semiconductor articles")}</h3><Unavailable>{t("Published articles and fun facts require the publication API.")}</Unavailable></section><Action onClick={magazineBack}>{t("Back")}</Action></>
+      return <><section aria-label={t("Published articles")}><h3>{t("Semiconductor articles")}</h3><Unavailable>{t("Articles and fun facts are unavailable.")}</Unavailable></section><Action onClick={magazineBack}>{t("Back")}</Action></>
     case 'miru-intro':
       return <><p>{t("Miru（ミルー）helps plan engineering tasks and work with project datasets.")}</p><div className="text-actions"><Action onClick={() => go('miru-chat')}>{t("Get started")}</Action><Action onClick={() => go('workspace')}>{t("Open Workspace")}</Action><Action onClick={() => go(frank)}>{t("Back to Frank")}</Action></div></>
     case 'miru-chat':
@@ -130,7 +130,7 @@ export function PlatformScreen({ session, screen, composer, currentProject, sele
       </>
     case 'administration':
       if (integrated) return <Action onClick={()=>returnToScreen('settings')}>{t('Back to Settings')}</Action>
-      return <><section className="settings-group"><h3>{t("Administrator access")}</h3><p>{t("Administrator tools require a verified owner session.")}</p></section><section className="settings-group"><h3>{t("Review")}</h3><p>{t("Publication and knowledge review require the review service.")}</p></section><section className="settings-group"><h3>{t("Recovery")}</h3><p>{t("Backup and recovery operations require the authorized recovery service.")}</p></section><Action onClick={() => returnToScreen('settings')}>{t("Back to Settings")}</Action></>
+      return <><section className="settings-group"><h3>{t("Administrator access")}</h3><p>{t("Administrator tools require a verified owner session.")}</p></section><section className="settings-group"><h3>{t("Review")}</h3><p>{t("Publishing and knowledge review are unavailable.")}</p></section><section className="settings-group"><h3>{t("Recovery")}</h3><p>{t("Backup and recovery are unavailable.")}</p></section><Action onClick={() => returnToScreen('settings')}>{t("Back to Settings")}</Action></>
     case 'account':
       return <>{session.phase === 'active' ? <>
         <section className="settings-group"><h3>{t("Profile")}</h3><label>{t("Username")}<input readOnly value={session.user?.username} /></label></section>

@@ -36,7 +36,7 @@ Depending on the features available to you, you can enter text, upload files, cr
 
 ## 4. Data retention and cleanup
 
-**Current status**  The following rules have been adopted for V0. Implementation and verification are incomplete. Please back up important files yourself. Do not assume BlankPage has already stored encrypted copies for you or that every copy will disappear after ten days.
+**Current status**  Some of the following safeguards are not yet in effect. Please back up important files yourself. Do not assume BlankPage has already stored encrypted copies for you or that every copy will disappear after ten days.
 
 Ten-day cleanup, important-file protection, backup recovery and self-service deletion have not been verified. The procedures below apply only once the relevant features become available. The first cleanup date, treatment of older records and deletion request channel are still undecided.
 
@@ -68,7 +68,7 @@ Respect other users, their work and intellectual property. Do not harass anyone,
 
 ## 7. Platform updates
 
-BlankPage is under active development. Some features may be incomplete or temporarily unavailable. We will continue to improve stability, functionality and the user experience.
+Feature availability may change during updates. We will continue to improve stability, functionality and the user experience.
 
 ## 8. The future of BlankPage
 
