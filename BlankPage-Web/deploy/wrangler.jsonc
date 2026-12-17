@@ -1,5 +1,5 @@
 {
-  "name": "blankpage-web",
+  "name": "blankpage-api-gateway",
   "main": "src/worker.ts",
   "compatibility_date": "2026-12-11",
   // Bind the approved hostname's API paths at cutover. No public fallback URL.
