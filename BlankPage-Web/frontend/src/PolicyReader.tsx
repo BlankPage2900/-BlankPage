@@ -33,11 +33,11 @@ export function PolicyReader({ close }: { close: () => void }) {
   const [selected, select] = useState(0)
   const [title, source] = documents[lang][selected]
   return <>
-    <div className="policy-controls">
+    <div className="policy-actions">
       <LanguageSwitch />
       <button type="button" onClick={close}>{t('Close')}</button>
     </div>
-    <div className="policy-controls">
+    <div className="policy-sections" role="group" aria-labelledby="screen-title">
       {documents[lang].map(([name], index) =>
         <button type="button" key={index} aria-pressed={index === selected}
           onClick={() => select(index)}>{name}</button>)}
