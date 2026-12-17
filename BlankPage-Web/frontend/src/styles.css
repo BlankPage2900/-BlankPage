@@ -609,3 +609,14 @@ button:focus-visible { outline-offset: 2px; }
   min-height: min(44px, calc(11dvh - 1px));
   padding-block: 0;
 }
+.project-operations { min-width: 0; overflow-wrap: anywhere; }
+.project-operations fieldset { min-width: 0; margin: .75rem 0; border: 1px solid #ccc; border-radius: .6rem; padding: .8rem; }
+.project-operations fieldset fieldset { max-height: 14rem; overflow: auto; }
+.project-operations select, .project-operations input { max-width: 100%; }
+.project-operations .workspace-detail button { margin: .25rem; }
+.project-operations summary { cursor: pointer; }
+@media (max-width: 600px) {
+  .project-operations .control-grid { grid-template-columns: minmax(0,1fr); }
+  .conversation-footer .composer { flex-wrap: wrap; }
+  .conversation-footer .composer textarea { min-width: 7rem; }
+}

@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useLanguage, useText } from './language'
 import type { Draft } from './PlatformViews'
 
-export function PilotComposer({ agent, owner, expire, draft, setDraft }: Draft & {
-  agent: string; owner: string; expire: () => void
+export function PilotComposer({ agent, owner, expire, draft, setDraft, remember, settings }: Draft & {
+  agent: string; owner: string; expire: () => void; settings?:()=>void
 }) {
   const zh = useLanguage() === 'zh', t = useText()
   const [result, show] = useState('')
@@ -32,7 +32,9 @@ export function PilotComposer({ agent, owner, expire, draft, setDraft }: Draft &
       const data = await res.json()
       if (controller.signal.aborted) return
       if (data.agent !== agent || typeof data.reply !== 'string' || !data.reply.trim()) throw Error()
-      show(text + '\n\n' + agent + ' · Gemini\n' + data.reply)
+      const entry = text + '\n\n' + agent + ' · Gemini\n' + data.reply
+      if (remember) remember(entry)
+      else show(entry)
       setDraft('')
     } catch (error) {
       if (controller.signal.aborted) return
@@ -48,6 +50,7 @@ export function PilotComposer({ agent, owner, expire, draft, setDraft }: Draft &
     <div role="status" style={{whiteSpace:'pre-wrap', maxHeight:'30dvh', overflow:'auto'}}>{result}</div>
     <p className="availability">{zh ? '单次对话，仅发送本次文字与角色指令。' : 'Single turn. Only this message and role instructions are sent.'}</p>
     <div className="composer">
+      {settings && <button type="button" disabled={busy} onClick={settings}>{t("API Management")}</button>}
       <textarea rows={1} aria-label={agent} disabled={busy} maxLength={1000} value={draft} onChange={e=>setDraft(e.target.value)} />
       <button disabled={busy || !draft.trim()} onClick={send}>{busy ? '…' : t('Send')}</button>
     </div>

@@ -2,6 +2,12 @@ import { createContext, useContext, useLayoutEffect, useState, type ReactNode } 
 
 // Source strings are fixed UI copy. Never translate names, identifiers or user data.
 const zh: Record<string, string> = {
+  "Keep a downloaded copy of important graphs.": "请自行下载并保留重要图表。",
+  "Load saved graphs": "加载已保存的图表",
+  "Saved graphs": "已保存的图表",
+  "Saved graph": "已保存的图表",
+  "No saved graphs.": "尚无已保存的图表。",
+  "Could not load saved graphs.": "加载图表失败。",
   "Pilot accounts only. Use your 64-character code. Public registration is closed.": "仅限试用账号。请使用 64 位登录码，公开注册暂未开放。",
   "Pilot access code": "试用登录码",
   "Incorrect username or pilot code.": "用户名或试用登录码错误。",

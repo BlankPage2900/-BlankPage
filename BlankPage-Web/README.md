@@ -88,20 +88,29 @@ This checkout has no live Gemini generation routes. The helper does not activate
 
 ## Backend API and deployment
 
+See the [release inventory and acceptance checklist](deploy/RELEASE-CANDIDATE.md)
+for production capabilities, test boundaries and local model limits.
+
 The backend defaults to an ignored `backend/data/` directory. Set `BLANKPAGE_DATA_ROOT` to a dedicated writable directory or volume for this application. Its account JSON store is serialized within one Python process. Use one Uvicorn worker with this storage arrangement. Keep legacy databases and uploads separate from this runtime unless a data migration is approved.
 
 | Endpoint | Behavior |
 | --- | --- |
 | GET `/api/materials`, `/api/bandgap` | Original calculator contract and validation |
-| POST `/api/accounts` | Create an account and issue an HttpOnly session cookie. JSON fields are `username`, `password`, and `confirm_password`. |
+| POST `/api/accounts` | Closed at both the Worker and Starlette. Existing accounts only. |
+| GET / POST `/api/chat/permission`, POST `/api/chat` | Owner-controlled, separately confirmed single-turn text. Requires operator opt-in and server-side provider configuration. |
 | GET / POST / DELETE `/api/session` | Read profile, sign in, or sign out. Sign-in accepts `username` and `password`. |
 | GET / POST `/api/projects` | List owned projects or create one using `name` and optional `description`. |
 | GET `/api/projects/{project_id}`, POST `/api/projects/{project_id}/open` | Read owned project metadata or open it and return the stored workspace view. |
+| POST `/api/projects/{project_id}/view` | Save a validated project screen and optional owned dataset. |
+| GET / POST `/api/projects/{project_id}/plans` | Inspect plans and linear runs, prepare an action, review, reject or explicitly approve execution. |
 | GET / POST `/api/projects/{project_id}/datasets` | List owned datasets or upload bytes with `Content-Type: application/octet-stream` and a URL-encoded `filename` query parameter. XLSX requires optional openpyxl. |
 | POST `/api/projects/{project_id}/datasets/import-materials` | Import the bundled public materials table into an owned project. |
 | GET `/api/projects/{project_id}/datasets/{dataset_id}` | Inspect an owned dataset and preview up to 100 rows. |
+| POST `.../datasets/important`, POST `.../datasets/{dataset_id}/restore-working` | Archive an upload on Windows or restore a missing working file without overwriting. |
+| GET `.../datasets/{dataset_id}/markdown`, GET `.../graphs` | Download a bounded Markdown table or list saved project PNGs. |
 | POST `/api/projects/{project_id}/graphs`, GET `/api/projects/{project_id}/graphs/{graph_id}` | Save and download a dataset PNG. The JSON request supplies `dataset_id`, `x`, `y`, and `kind` (Scatter, Line, Bar), with optional `title`. |
 | GET `/api/learning/curriculum`, GET `/api/learning/progress`, POST `/api/learning/chapter` | Read the original curriculum, read signed-in progress, or select an unlocked chapter using `chapter`. |
+| POST `/api/learning/understood` | Advance the selected chapter at the current topic index exactly once. |
 | GET `/api/magazine` | Read published articles and approved shared fun facts. |
 | GET `/api/tasks`, `/api/tasks/{task_id}` | Read signed-in task records. This phase does not launch or control workers over HTTP. |
 

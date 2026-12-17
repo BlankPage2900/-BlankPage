@@ -6,7 +6,7 @@ from api.common import ApiError, json_body, response, string_field
 from api.session import account_path, current_user
 from blankpage_shared.published_content import get_learning_fun_facts, get_learning_magazines
 from learning_curriculum import CHAPTERS, COURSE_INTRO, COURSE_TITLE
-from learning_memory import is_complete, read_progress, select_chapter
+from learning_memory import is_complete, read_progress, select_chapter, record_understanding
 
 
 def curriculum(request: Request):
@@ -45,13 +45,29 @@ async def chapter_selection(request: Request):
     return await run_in_threadpool(update_chapter, request, string_field(payload, "chapter", 64))
 
 
+def advance(request, payload):
+    owner = current_user(request)["user_id"]
+    chapter, index = string_field(payload, "chapter", 64), payload.get("index")
+    if chapter not in CHAPTERS or type(index) is not int or index < 0:
+        raise ApiError(422, "Invalid topic.")
+    if not record_understanding(account_path(), owner, chapter, index):
+        raise ApiError(409, "Refresh your progress before continuing.")
+    return progress_for(owner)
+
+
+async def understood(request):
+    return await run_in_threadpool(advance, request, await json_body(request))
+
+
 def magazine(request: Request):
-    return response({"magazines": get_learning_magazines(), "fun_facts": get_learning_fun_facts()})
+    return response({"magazines": [{"title": r["title"], "content": r["content"]} for r in get_learning_magazines()],
+                     "fun_facts": [{k: r[k] for k in ("title", "content", "source")} for r in get_learning_fun_facts()]})
 
 
 routes = [
     Route("/api/learning/curriculum", curriculum),
     Route("/api/learning/progress", progress),
     Route("/api/learning/chapter", chapter_selection, methods=["POST"]),
+    Route("/api/learning/understood", understood, methods=["POST"]),
     Route("/api/magazine", magazine),
 ]

@@ -9,6 +9,7 @@ import sys
 import tempfile
 import threading
 import time
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import uvicorn
@@ -23,6 +24,7 @@ def main(root):
     from blankpage_shared.accounts import edit_accounts, register_user
     from engineering_projects import create_project
     from engineering_data import upload_dataset, get_dataset
+    from engineering_store import connect
 
     with patch.dict(os.environ, GATEWAY_SECRET=""):
         try:
@@ -54,8 +56,30 @@ def main(root):
                 assert working.is_relative_to(Path(root).resolve())
                 working.rename(working.with_suffix(".offline"))
                 os.environ["RESTORE_PATH"] = f"projects/{project}/datasets/{asset}"
+                second = upload_dataset(owner, project, "browser.csv", b"x,y\n1,3\n", important=True)
+                asset = second["dataset_id"]
+                working = Path(get_dataset(owner, asset)["file_path"]).resolve()
+                assert working.is_relative_to(Path(root).resolve())
+                working.rename(working.with_suffix(".offline"))
+                os.environ["BROWSER_ASSET"] = asset
 
-    run_server()
+    with connect() as db:
+        for state in ("published", "private"):
+            db.execute("""INSERT INTO engineering_magazines
+                (magazine_id,creator_user_id,title,content_json,design_json,status,revision,created_at,updated_at)
+                VALUES (?, 'fixture-owner', ?, '{"body":"Sample article"}','{}',?,1,'today','today')""",
+                       (state, state + " magazine", state))
+        for state in ("approved", "pending"):
+            db.execute("""INSERT INTO engineering_knowledge
+                (entry_id,creator_user_id,category,title,content,source,visibility,status,created_at)
+                VALUES (?, 'fixture-owner','Fun Facts',?,'Sample fact','Fixture','shared',?,'today')""",
+                       (state, state + " fact", state))
+    # Never use real provider credentials or network calls in this fixture.
+    with patch.dict(os.environ, BLANKPAGE_ENABLE_CHAT="1", GEMINI_API_KEY_MAIN="fixture"), \
+            patch("blankpage_shared.gemini.check_configuration"), \
+            patch("blankpage_shared.gemini.generate_content", return_value=SimpleNamespace(text="fixture reply")) as provider:
+        run_server()
+        assert provider.call_count == (3 if len(sys.argv) > 1 else 2)
     run_server(restart=True)
 
 
@@ -87,7 +111,7 @@ def run_server(restart=False):
                     client.close()
                 return
             subprocess.run(["node", "--experimental-strip-types", "gateway.test.mjs", str(port), *sys.argv[1:]],
-                           cwd=deploy, check=True, timeout=90)
+                           cwd=deploy, check=True, timeout=240)
         finally:
             server.should_exit = True
             thread.join(10)

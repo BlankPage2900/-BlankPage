@@ -5,6 +5,7 @@ import type { Navigate } from './screens'
 import type { Session } from './session'
 
 export type Project = {
+  workspace_view?: {screen?:string;dataset?:string}
   project_id: string
   name: string
   description: string

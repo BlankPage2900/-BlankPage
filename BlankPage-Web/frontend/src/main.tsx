@@ -2,6 +2,7 @@ import { useText, LanguageProvider, LanguageSwitch } from './language'
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import { PlatformScreen } from './PlatformScreen'
+import { Bookmark, integrated } from './ReleaseViews'
 import { PolicyReader } from './PolicyReader'
 import type { Project } from './ProjectViews'
 import type { GraphSettings } from './EngineeringViews'
@@ -226,6 +227,7 @@ function Workspace({ session }: { session: Session }) {
   const [navigationOpen, setNavigationOpen] = useState(false)
   // Drafts stay in this tab's React tree, never in navigation history or storage.
   const [drafts, setDrafts] = useState<Partial<Record<Screen, string>>>({})
+  const [turns, setTurns] = useState<Partial<Record<Screen,string[]>>>({})
   const [projectDraft, setProjectDraft] = useState({ name: '', description: '' })
   const [currentProject, setCurrentProject] = useState<Project>()
   const [datasetId, setDatasetId] = useState('')
@@ -238,6 +240,8 @@ function Workspace({ session }: { session: Session }) {
     setCurrentProject(project)
   }
   const composer = {
+    turns: turns[screen] ?? [],
+    remember: (entry:string) => setTurns(old=>({...old,[screen]:entry ? [...(old[screen]??[]),entry].slice(-20) : []})),
     draft: drafts[screen] ?? '',
     setDraft: (value: string) => setDrafts(previous => ({ ...previous, [screen]: value })),
   }
@@ -528,7 +532,7 @@ function Workspace({ session }: { session: Session }) {
                         onClick={() => go(`course-${id}`)}>{t(name)}</button>
                     ))}
                   </details>
-                  <button type="button" disabled title={t("File storage is unavailable")} aria-label={t("My Files unavailable")}>{t("My Files")}</button>
+                  <button type="button" onClick={() => go(currentProject ? 'project-files' : 'workspace')}>{t("My Files")}</button>
                   <button type="button" aria-current={screen === 'magazine' ? 'page' : undefined}
                     onClick={() => go('magazine')}>{t("Fun Fact Magazine")}</button>
                 </nav>
@@ -586,6 +590,9 @@ function Workspace({ session }: { session: Session }) {
                 </div>}
                 {authenticated && screen === 'task-details' &&
                   <TaskDetails key={taskId} id={taskId} expired={session.expired} back={back} openPanel={() => go('task-panel')} />}
+                {currentProject && authenticated && integrated && <Bookmark key={currentProject.project_id+screen+datasetId}
+                  project={currentProject} session={session} screen={screen} dataset={datasetId} go={go}
+                  choose={setDatasetId} save={updated=>setCurrentProject(p=>p?.project_id===updated.project_id ? updated:p)}/>}
                 {!overlay && screen !== 'register' && screen !== 'task-panel' && screen !== 'task-details' &&
                   <PlatformScreen session={session} screen={screen} composer={composer} go={go} back={back}
                     projectDraft={projectDraft} setProjectDraft={setProjectDraft}

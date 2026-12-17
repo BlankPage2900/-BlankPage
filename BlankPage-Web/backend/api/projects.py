@@ -1,4 +1,5 @@
 import json
+import re
 from io import BytesIO
 from pathlib import Path
 from secrets import token_hex
@@ -7,7 +8,7 @@ from threading import Lock
 import pandas as pd
 from starlette.concurrency import run_in_threadpool
 from starlette.requests import Request
-from starlette.responses import FileResponse
+from starlette.responses import FileResponse, Response
 from starlette.routing import Route
 
 import engineering_data as datasets
@@ -71,6 +72,27 @@ def open_project(request: Request):
     user_id, project_id, _ = owned_project(request)
     project = projects.open_project(user_id, project_id)
     return response(projection(project, PROJECT_FIELDS) | {"workspace_view": json.loads(project["workspace_view_json"])})
+
+
+def save_view(request, payload):
+    owner, project, _ = owned_project(request)
+    screen = string_field(payload, "screen", 32)
+    if screen not in {"dataset", "project-files", "models", "prediction", "graphs", "planning"}:
+        raise ApiError(422, "Invalid project screen.")
+    asset = string_field(payload, "dataset", 100, default="")
+    if asset:
+        try:
+            if datasets.get_dataset(owner, asset)["project_id"] != project:
+                raise KeyError(asset)
+        except KeyError as exc:
+            raise ApiError(404, "Dataset not found.") from exc
+    view = {"screen": screen, "dataset": asset}
+    projects.save_workspace_view(owner, project, view)
+    return response(view)
+
+
+async def bookmark(request):
+    return await run_in_threadpool(save_view, request, await json_body(request))
 
 
 def dataset_list(request: Request):
@@ -172,6 +194,32 @@ def inspect_dataset(request: Request):
     })
 
 
+def markdown(request: Request):
+    owner, project, _ = owned_project(request)
+    _, frame = project_frame(owner, project, request.path_params["dataset_id"])
+    if frame.size > 100000:
+        raise ApiError(413, "Markdown export is limited to 100,000 cells.")
+
+    def line(values):
+        def escape(value):
+            return "".join(c if c.isalnum() or c == " " else f"&#{ord(c)};" for c in str(value))
+        return "| " + " | ".join(map(escape, values)) + " |\n"
+
+    lines = [line(frame.columns), "|" + "---|" * len(frame.columns) + "\n"]
+    size = len(lines[0]) + len(lines[1])
+    for row in frame.astype(object).where(frame.notna(), "").itertuples(index=False, name=None):
+        if any(len(str(v)) > 16000 for v in row):
+            raise ApiError(413, "Cell too large for Markdown.")
+        lines.append(line(row))
+        size += len(lines[-1])
+        if size > 4000000:
+            raise ApiError(413, "Markdown export too large.")
+    if owned_project(request)[:2] != (owner, project):
+        raise ApiError(403, "Session changed.")
+    return Response("".join(lines), media_type="text/markdown",
+                    headers={"Content-Disposition": 'attachment; filename="dataset.md"', "Cache-Control": "no-store"})
+
+
 def save_chart(request: Request, payload: dict):
     from dataset_charts import plot_frame
 
@@ -210,6 +258,17 @@ async def chart(request: Request):
     return await run_in_threadpool(save_chart, request, await json_body(request))
 
 
+def graph_history(request: Request):
+    owner, project, _ = owned_project(request)
+    folder = project_storage_path(owner, project)
+    items = []
+    for path in folder.glob("graph_*.png"):
+        if (re.fullmatch(r"graph_[a-f0-9]{24}", path.stem)
+                and path.resolve() == path and path.is_file()):
+            items.append({"id": path.stem, "created": path.stat().st_mtime})
+    return response(sorted(items, key=lambda item: item["created"], reverse=True)[:100])
+
+
 def download_chart(request: Request):
     user_id, project_id, _ = owned_project(request)
     graph_id = request.path_params["graph_id"]
@@ -243,13 +302,16 @@ routes = [
     Route("/api/projects", new_project, methods=["POST"]),
     Route("/api/projects/{project_id}", read_project),
     Route("/api/projects/{project_id}/open", open_project, methods=["POST"]),
+    Route("/api/projects/{project_id}/view", bookmark, methods=["POST"]),
     Route("/api/projects/{project_id}/datasets", dataset_list),
     Route("/api/projects/{project_id}/datasets", upload_dataset, methods=["POST"]),
     Route("/api/projects/{project_id}/datasets/important", upload_important, methods=["POST"]),
     Route("/api/projects/{project_id}/datasets/import-materials", import_materials, methods=["POST"]),
     Route("/api/projects/{project_id}/datasets/{dataset_id}", inspect_dataset),
+    Route("/api/projects/{project_id}/datasets/{dataset_id}/markdown", markdown),
     Route("/api/projects/{project_id}/datasets/{dataset_id}/restore-working", restore_working, methods=["POST"]),
     Route("/api/projects/{project_id}/graphs", chart, methods=["POST"]),
+    Route("/api/projects/{project_id}/graphs", graph_history),
     Route("/api/projects/{project_id}/graphs/{graph_id}", download_chart),
     Route("/api/tasks", task_list),
     Route("/api/tasks/{task_id}", read_task),

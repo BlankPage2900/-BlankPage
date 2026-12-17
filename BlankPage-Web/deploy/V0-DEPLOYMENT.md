@@ -7,6 +7,12 @@ Keep the D1 pilot and its identity store separate. Google Drive remains deferred
 
 ## Prepare offline
 
+Read the [release inventory and acceptance checklist](RELEASE-CANDIDATE.md)
+before enabling any new capabilities. Keep provider credentials off by default.
+Use `python -I -B deploy/check_release.py frontend/dist EXPECTED_SHA` on
+a build with RENDER_GIT_COMMIT set. Use the actual full Git SHA for a release.
+Do not stamp a dirty workspace with a previous revision.
+
 - Use Node 22.22 or compatible and Python 3.12 with backend/requirements.txt.
   From BlankPage-Web run `python -I -B deploy/test_gateway.py`,
   `python -I -B backend/tests/test_access_boundaries.py` and

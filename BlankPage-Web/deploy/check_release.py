@@ -37,6 +37,10 @@ require(config.get("workers_dev") is False and config.get("preview_urls") is Fal
         and "vars" not in config, "Unexpected production Worker exposure or bindings")
 
 index = (dist / "index.html").read_text(encoding="utf8")
+revision = re.search(r'name="blankpage-revision" content="([a-f0-9]{40})"', index)
+if len(sys.argv) > 2:
+    require(revision and revision.group(1) == sys.argv[2], "Release commit mismatch")
+print("Build revision:", revision.group(1) if revision else "unstamped local build")
 assets = re.findall(r'(?:href|src)="(/assets/[\w.-]+)"', index)
 require(assets and all((dist / item[1:]).is_file() for item in assets), "Missing frontend assets")
 markers = (b"GATEWAY_SECRET", b"ACCESS_CLIENT_SECRET", b"CF-Access-Client-Secret",

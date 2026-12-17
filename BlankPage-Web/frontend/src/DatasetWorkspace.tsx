@@ -1,4 +1,4 @@
-import { useText } from './language'
+import { useLanguage, useText } from './language'
 import { useEffect, useRef, useState } from 'react'
 import { Action } from './PlatformViews'
 import type { Session } from './session'
@@ -77,12 +77,15 @@ type Props = {
   select: (id: string) => void
   files: boolean
   navigate: () => void
+  plan: () => void
 }
 
 class DatasetError extends Error {}
 
-export function DatasetWorkspace({ project, session, selected, select, files, navigate }: Props) {
+export function DatasetWorkspace({ project, session, selected, select, files, navigate, plan }: Props) {
   const t = useText()
+  const zh = useLanguage() === 'zh'
+  const [missing, setMissing] = useState('')
   const [list, setList] = useState<Dataset[]>()
   const [details, setDetails] = useState<Details>()
   const [busy, setBusy] = useState('')
@@ -101,7 +104,7 @@ export function DatasetWorkspace({ project, session, selected, select, files, na
     !/[a-z0-9]/i.test(file.name.slice(0, file.name.lastIndexOf('.')))
       ? 'Include an English letter or number in the filename before the extension.' : '')
 
-  async function run(action: 'list' | 'inspect' | 'upload' | 'materials', id = selected) {
+  async function run(action: 'list' | 'inspect' | 'upload' | 'materials' | 'restore' | 'markdown', id = selected) {
     if (!active || !session.user || (request.current && !request.current.signal.aborted)) return
     const writing = action === 'upload' || action === 'materials'
     if ((writing && needsRefresh) || (action === 'upload' && (!file || fileError))) return
@@ -111,8 +114,9 @@ export function DatasetWorkspace({ project, session, selected, select, files, na
     const options = { cache: 'no-store', credentials: 'same-origin', redirect: 'error' } as const
     let uncertain = false
     setError('')
+    setMissing('')
     setNotice('')
-    if (!writing) setDetails(undefined)
+    if (!writing && action !== 'markdown') setDetails(undefined)
     setBusy(writing ? 'Importing dataset…' : action === 'list' ? 'Loading datasets…' : 'Inspecting dataset…')
     async function read(url: string, init?: RequestInit): Promise<unknown> {
       const response = await fetch(url, { ...options, ...init,
@@ -125,7 +129,11 @@ export function DatasetWorkspace({ project, session, selected, select, files, na
       }
       if (response.status === 403) throw new DatasetError('Access denied. Check the selected project.')
       if (response.status === 404) throw new DatasetError('Project or dataset unavailable. Refresh datasets or reopen the project.')
-      if (response.status === 409) throw new DatasetError('The stored file could not be read. Choose another dataset.')
+      if (response.status === 409) {
+        if (url.endsWith('/restore-working')) throw new DatasetError(zh?'未找到可恢复的归档或工作文件已存在。':'No recoverable archive or the working file already exists.')
+        setMissing(id)
+        throw new DatasetError('The stored file could not be read. Choose another dataset.')
+      }
       if (response.status === 413) throw new DatasetError('File too large. Choose a smaller file.')
       if (response.status === 415) throw new DatasetError('Unsupported upload format. Choose a supported file.')
       if (response.status === 503 && url.startsWith(base + '/important?')) {
@@ -137,13 +145,27 @@ export function DatasetWorkspace({ project, session, selected, select, files, na
           ? 'XLSX import is unavailable on this server. Export the sheet as CSV or TSV and try again.'
           : 'Import rejected. Check the filename, format, columns and data rows.')
       }
-      if (response.status !== (init ? 201 : 200)) throw new Error()
+      if (response.status !== (init && !url.endsWith('/restore-working') ? 201 : 200)) throw new Error()
+      if (action==='markdown' && url.endsWith('/markdown')) {
+        if (!response.headers.get('content-type')?.startsWith('text/markdown')) throw new Error()
+        const link = document.createElement('a')
+        link.href=URL.createObjectURL(await response.blob())
+        signal.throwIfAborted()
+        link.download='dataset.md'
+        link.click()
+        setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+        return
+      }
       const value: unknown = await response.json()
       signal.throwIfAborted()
       return value
     }
     try {
-      if (action === 'list') {
+      if (action === 'restore' || action === 'markdown') {
+        const resource = base + '/' + encodeURIComponent(id)
+        if (action === 'restore') await read(resource + '/restore-working', {method:'POST'})
+        else { await read(resource + '/markdown'); return }
+      } else if (action === 'list') {
         setList(undefined)
         const rows = await read(base)
         if (!Array.isArray(rows) || !rows.every(row => isDataset(row, project))) throw new Error()
@@ -211,6 +233,7 @@ export function DatasetWorkspace({ project, session, selected, select, files, na
     {notice && <p role="status">{t(notice)}</p>}
     {needsRefresh && <p role="alert">{t("Import not confirmed. Refresh datasets before trying again.")}</p>}
     {error && <p role="alert">{t(error)}</p>}
+    {missing && <button onClick={()=>void run('restore',missing)}>{zh?'从重要归档恢复缺失文件':'Restore missing file from important archive'}</button>}
     {!busy && !error && list?.length === 0 && <p>{t("No datasets yet. Import a file or use BlankPage materials.")}</p>}
     <details className="workspace-detail" open>
       <summary>{t("Import dataset")}</summary>
@@ -230,6 +253,9 @@ export function DatasetWorkspace({ project, session, selected, select, files, na
     </details>
     {details?.archive === 'verified' && <p role="status">{t("Original and initial processed file verified locally. Keep your own backup.")}</p>}
     {details?.archive === 'unverified' && <p role="alert">{t("Important upload marked, but the archive could not be verified.")}</p>}
-    {details && <Preview key={details.dataset_id} data={details} />}
+    {details && <><div className="text-actions">
+      <button disabled={!!busy} onClick={plan}>{zh?'清理与建模':'Clean or model dataset'}</button>
+      <button disabled={!!busy} onClick={()=>void run('markdown',details.dataset_id)}>{zh?'下载 Markdown':'Download Markdown'}</button>
+    </div><Preview key={details.dataset_id} data={details} /></>}
   </>
 }

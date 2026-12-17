@@ -107,7 +107,7 @@ function SavedGraph({ path, label, expired, warning, generating }: {
   return <section className="saved-graph" aria-label={t("Last saved graph")}>
     <h3>{t("Last saved graph")}</h3>
     <p>{label}</p>
-    <p className="tool-description">{t("Download a copy before refreshing, switching projects or signing out. This workspace has no graph history.")}</p>
+    <p className="tool-description">{t("Keep a downloaded copy of important graphs.")}</p>
     {error && <p role="alert">{t(error)}</p>}
     {url ? <>
       <img src={url} alt={label} onError={() => { setUrl(''); setError('PNG preview unavailable.') }} />
@@ -131,6 +131,16 @@ export function GraphWorkspace({ project, session, selected, select, settings, o
   const write = useRef<AbortController | null>(null)
   const { expired } = session
   const { chartType, saved, lastFailure } = settings
+  const [history, setHistory] = useState<{id:string;created:number}[]>()
+  const [opened, open] = useState('')
+  async function listGraphs() {
+    setError('')
+    try {
+      const rows = await (await checkedFetch(base+'/graphs', new AbortController().signal, expired)).json()
+      if (!Array.isArray(rows) || rows.some(r=>!/^graph_[a-f0-9]{24}$/.test(r.id))) throw Error()
+      setHistory(rows)
+    } catch { setError('Could not load saved graphs.') }
+  }
   const generating = busy === 'generating'
   function sourceLabel(name: string, id: string) {
     const suffix = id.slice(-6)
@@ -176,6 +186,8 @@ export function GraphWorkspace({ project, session, selected, select, settings, o
   }, [base, project, selected, select, expired, attempt])
 
   async function generate() {
+    open('')
+    setHistory(undefined)
     const dataset = datasets.find(row => row.dataset_id === selected)
     if (!dataset || !valid || busy || write.current) return
     const snapshot = { project, dataset: selected, name: dataset.name, x, y, kind: chartType }
@@ -215,7 +227,10 @@ export function GraphWorkspace({ project, session, selected, select, settings, o
       </select></label>
       <Action onClick={openDatasets}>{t("Open Dataset")}</Action>
     </div>
-    {!saved && datasets.length > 0 && <p className="tool-description">{t("Select a saved dataset and both axes to generate a new PNG. Earlier graphs cannot be reopened here.")}</p>}
+    <button disabled={!!busy} onClick={listGraphs}>{t("Load saved graphs")}</button>
+    {history && (history.length ? <label>{t("Saved graphs")}<select value={opened} onChange={e=>open(e.target.value)}>
+      <option value="">—</option>{history.map(g=><option key={g.id} value={g.id}>{new Date(g.created*1000).toLocaleString()} · {g.id.slice(-8)}</option>)}
+    </select></label> : <p>{t("No saved graphs.")}</p>)}
     {!busy && !error && !datasets.length && <p>{t("Import a dataset to create your first graph.")}</p>}
     <details className="workspace-detail" open>
       <summary>{t("Chart settings")}</summary>
@@ -241,7 +256,9 @@ export function GraphWorkspace({ project, session, selected, select, settings, o
     {generating ? <GenerationStatus /> : busy && <p role="status">{t(busy)}</p>}
     {error && <><p role="alert">{t(error)}</p><Action onClick={() => setAttempt(n => n + 1)}>{t("Reload dataset information")}</Action></>}
     {!generating && lastFailure && <p role="alert">{t(lastFailure)}</p>}
-    {saved?.project === project && <SavedGraph key={saved.id} path={base + '/graphs/' + saved.id}
+    {opened ? <SavedGraph key={opened} path={base+'/graphs/'+opened} label={opened}
+      expired={expired} warning="" generating={generating}/> :
+      saved?.project === project && <SavedGraph key={saved.id} path={base + '/graphs/' + saved.id}
       label={sourceLabel(saved.name, saved.dataset) + ' · ' + t(saved.kind) + ' · X: ' + saved.x + ' · Y: ' + saved.y}
       expired={expired} warning={warning} generating={generating} />}
   </>

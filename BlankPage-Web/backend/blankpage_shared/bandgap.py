@@ -59,7 +59,7 @@ def predict_bandgap_varshni(
 
 
 
-def compare_bandgap_models(frame, features):
+def compare_bandgap_models(frame, features, *, jobs=-1):
 
     """
     Train and compare three regression models
@@ -103,7 +103,7 @@ def compare_bandgap_models(frame, features):
             ("regressor", RandomForestRegressor(
                 n_estimators=1000,
                 random_state=4,
-                n_jobs=-1
+                n_jobs=jobs
             ))
         ])
 

@@ -1,5 +1,7 @@
 import { LanguageSwitch, useText } from './language'
 import { PilotComposer } from './PilotComposer'
+import { Course, Magazine, Provider, integrated } from './ReleaseViews'
+import { ProjectOperations } from './ProjectOperations'
 import { AccountEntry, Action, ApiManagement, type Draft, Frank, MiruChat, Unavailable } from './PlatformViews'
 import { Dataset, type GraphProps, Graphs, Models, Plan, Prediction } from './EngineeringViews'
 import { CreateProject, type Project, WorkspaceDirectory } from './ProjectViews'
@@ -31,13 +33,22 @@ export function PlatformScreen({ session, screen, composer, currentProject, sele
   mode: string
 }) {
   const t = useText()
-  if (import.meta.env.MODE === 'pilot' && session.phase === 'active' && session.user &&
-      (screen === 'conversation' || screen === 'miru-chat')) {
-    const agent = screen === 'conversation' ? 'Frank' : 'Miru'
-    composer = {...composer, pilot: <PilotComposer key={session.user.user_id + agent}
-      {...composer} owner={session.user.user_id} agent={agent} expire={session.expired} />}
+  const live = integrated && !!session.user
+  if ((import.meta.env.MODE === 'pilot' || live) && session.user &&
+      (screen === 'conversation' || screen === 'miru-chat' || live && screen.startsWith('course-'))) {
+    const agent = screen === 'miru-chat' ? 'Miru' : 'Frank'
+    composer = {...composer, pilot: <PilotComposer key={session.user.user_id + screen}
+      {...composer} owner={session.user.user_id} agent={agent} expire={session.expired}
+      settings={live ? ()=>go('api-management') : undefined} />}
   }
-  if (screen.startsWith('course-')) return <Frank {...composer} chapterId={screen.slice(7)} />
+  if (screen.startsWith('course-')) return <Frank {...composer} chapterId={screen.slice(7)}
+    progress={live ? <Course key={screen} session={session} id={screen.slice(7)}/> : undefined} />
+  if (live && ['planning','plan-review','plan-status','models','training-review','bandgap-model','prediction'].includes(screen)) {
+    return currentProject ? <ProjectOperations key={currentProject.project_id+screen} session={session}
+      project={currentProject.project_id} selected={datasetId} select={selectDataset} screen={screen} go={go}/> :
+      <><Action onClick={()=>go('workspace')}>{t('Open Projects')}</Action>
+        <Action onClick={()=>go('analyzer')}>{t('Use the Varshni equation')}</Action></>
+  }
 
   switch (screen) {
     case 'welcome':
@@ -60,6 +71,7 @@ export function PlatformScreen({ session, screen, composer, currentProject, sele
     case 'conversation':
       return <Frank {...composer} />
     case 'magazine':
+      if (live) return <><Magazine session={session}/><Action onClick={magazineBack}>{t('Back')}</Action></>
       return <><section aria-label={t("Published articles")}><h3>{t("Semiconductor articles")}</h3><Unavailable>{t("Published articles and fun facts require the publication API.")}</Unavailable></section><Action onClick={magazineBack}>{t("Back")}</Action></>
     case 'miru-intro':
       return <><p>{t("Miru（ミルー）helps plan engineering tasks and work with project datasets.")}</p><div className="text-actions"><Action onClick={() => go('miru-chat')}>{t("Get started")}</Action><Action onClick={() => go('workspace')}>{t("Open Workspace")}</Action><Action onClick={() => go(frank)}>{t("Back to Frank")}</Action></div></>
@@ -84,10 +96,12 @@ export function PlatformScreen({ session, screen, composer, currentProject, sele
     case 'project-files':
       if (!session.preview && !session.user) return <SessionPrompt session={session} signIn={() => go('sign-in')} />
       if (currentProject && !session.preview) return <DatasetWorkspace key={currentProject.project_id}
+        plan={()=>go('planning')}
         session={session} project={currentProject.project_id} selected={datasetId} select={selectDataset}
         files={screen === 'project-files'}
         navigate={() => screen === 'project-files' ? returnToScreen('dataset') : go('project-files')} />
-      return <Dataset files={screen === 'project-files'} go={go} backToDataset={() => returnToScreen('dataset')} />
+      return live ? <Action onClick={()=>go('workspace')}>{t("Open Projects")}</Action> :
+        <Dataset files={screen === 'project-files'} go={go} backToDataset={() => returnToScreen('dataset')} />
     case 'models':
     case 'training-review':
     case 'bandgap-model':
@@ -99,7 +113,7 @@ export function PlatformScreen({ session, screen, composer, currentProject, sele
       if (currentProject && session.phase === 'active') return <GraphWorkspace key={currentProject.project_id}
         {...graph} session={session} project={currentProject.project_id} selected={datasetId}
         select={selectDataset} openDatasets={() => go('dataset')} />
-      return <><Action onClick={() => go('workspace')}>{t("Open Projects")}</Action><Graphs {...graph} /></>
+      return <><Action onClick={() => go('workspace')}>{t("Open Projects")}</Action>{!live && <Graphs {...graph} />}</>
     case 'settings':
       return <>
         <section className="settings-group"><LanguageSwitch /></section>
@@ -111,10 +125,11 @@ export function PlatformScreen({ session, screen, composer, currentProject, sele
           <div className="setting-row">{t("Creator Mode")}<Action id="open-creator-dialog" onClick={() => go('creator-confirm')}>{t("Open Miru")}</Action></div>
           <div className="setting-row">{t("Account options")}<Action onClick={() => go('account')}>{t("Open account")}</Action></div>
         </section>
-        <section className="settings-group"><h3>{t("Administration")}</h3><Action onClick={() => go('administration')}>{t("Open administration")}</Action></section>
+        {!integrated && <section className="settings-group"><h3>{t("Administration")}</h3><Action onClick={() => go('administration')}>{t("Open administration")}</Action></section>}
         <Action onClick={settingsBack}>{t("Back")}</Action>
       </>
     case 'administration':
+      if (integrated) return <Action onClick={()=>returnToScreen('settings')}>{t('Back to Settings')}</Action>
       return <><section className="settings-group"><h3>{t("Administrator access")}</h3><p>{t("Administrator tools require a verified owner session.")}</p></section><section className="settings-group"><h3>{t("Review")}</h3><p>{t("Publication and knowledge review require the review service.")}</p></section><section className="settings-group"><h3>{t("Recovery")}</h3><p>{t("Backup and recovery operations require the authorized recovery service.")}</p></section><Action onClick={() => returnToScreen('settings')}>{t("Back to Settings")}</Action></>
     case 'account':
       return <>{session.phase === 'active' ? <>
@@ -123,7 +138,7 @@ export function PlatformScreen({ session, screen, composer, currentProject, sele
       </> : <SessionPrompt session={session} signIn={() => go('sign-in')} />}
       <Action onClick={settingsBack}>{t("Back")}</Action></>
     case 'api-management':
-      return <><ApiManagement /><Action onClick={back}>{t("Back")}</Action></>
+      return <><ApiManagement provider={live ? <Provider session={session}/> : undefined} /><Action onClick={back}>{t("Back")}</Action></>
     case 'mode':
       return <><p>{t("Current mode:")} {t(mode)}</p><div className="text-actions"><Action onClick={() => go('conversation')}>{t("Conversation Mode")}</Action><Action onClick={() => go(lastCourse)}>{t("Learning Mode")}</Action><Action id="open-creator-dialog" onClick={() => go('creator-confirm')}>{t("Creator Mode")}</Action><Action onClick={back}>{t("Cancel")}</Action></div></>
     default:

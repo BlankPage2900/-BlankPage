@@ -9,6 +9,8 @@ from api.common import ApiError, error_response
 from api.learning import routes as learning_routes
 from api.projects import routes as project_routes
 from api.session import routes as session_routes
+from api.workflows import routes as workflow_routes
+from api.chat import routes as chat_routes
 
 from blankpage_shared.bandgap import predict_bandgap_varshni, varshin_df
 
@@ -42,6 +44,8 @@ app = Starlette(routes=[
     Route("/api/materials", materials),
     Route("/api/bandgap", bandgap),
     *session_routes,
+    *workflow_routes,
+    *chat_routes,
     *project_routes,
     *learning_routes,
 ], exception_handlers={ApiError: error_response})

@@ -9,11 +9,13 @@ interface Environment {
 }
 
 const routes = [
+  { path: /^\/api\/projects\/[A-Za-z0-9._-]+\/datasets\/[A-Za-z0-9._-]+\/markdown$/, allow: 'GET, HEAD' },
   { path: /^\/api\/(materials|bandgap|learning\/(curriculum|progress)|magazine|tasks(?:\/task_[A-Za-z0-9_-]+)?)$/, allow: 'GET, HEAD' },
-  { path: /^\/api\/accounts$|^\/api\/learning\/chapter$/, allow: 'POST' },
+  { path: /^\/api\/(accounts|learning\/(chapter|understood)|chat)$/, allow: 'POST' },
+  { path: /^\/api\/(chat\/permission|projects\/[A-Za-z0-9._-]+\/(plans|graphs))$/, allow: 'GET, HEAD, POST' },
   { path: /^\/api\/session$/, allow: 'GET, HEAD, POST, DELETE' },
   { path: /^\/api\/projects$|^\/api\/projects\/[A-Za-z0-9._-]+\/datasets$/, allow: 'GET, HEAD, POST' },
-  { path: /^\/api\/projects\/[A-Za-z0-9._-]+\/(open|datasets\/(import-materials|important|[A-Za-z0-9._-]+\/restore-working)|graphs)$/, allow: 'POST' },
+  { path: /^\/api\/projects\/[A-Za-z0-9._-]+\/(open|view|datasets\/(import-materials|important|[A-Za-z0-9._-]+\/restore-working))$/, allow: 'POST' },
   { path: /^\/api\/projects\/[A-Za-z0-9._-]+(?:\/datasets\/[A-Za-z0-9._-]+|\/graphs\/graph_[a-f0-9]{24})?$/, allow: 'GET, HEAD' },
 ]
 

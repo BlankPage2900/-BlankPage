@@ -63,9 +63,18 @@ function Conversation({ history, children }: { history: ReactNode; children: Rea
   )
 }
 
-export type Draft = { draft: string; setDraft: (value: string) => void; pilot?: ReactNode }
+export type Draft = { draft: string; setDraft: (value: string) => void; pilot?: ReactNode
+  turns?:string[]; remember?:(entry:string)=>void }
 
-export function Frank({ chapterId, draft, setDraft, pilot }: Draft & { chapterId?: string }) {
+function Transcript({turns,remember,setDraft}:Draft) {
+  const t = useText()
+  return turns?.length ? <section aria-live="polite">
+    <Action onClick={()=>{remember?.('');setDraft('')}}>{t("New Conversation")}</Action>
+    {[...turns].reverse().map((entry,i)=><p key={i} style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{entry}</p>)}
+  </section> : null
+}
+
+export function Frank({ chapterId, draft, setDraft, pilot, progress, turns, remember }: Draft & { chapterId?: string; progress?: ReactNode }) {
   const t = useText()
   const chapter = chapters.find(([id]) => id === chapterId)
 
@@ -73,7 +82,8 @@ export function Frank({ chapterId, draft, setDraft, pilot }: Draft & { chapterId
     <Conversation history={
       <>
         {!chapter && <p className="conversation-intro">{t("Explore a semiconductor question with Frank.")}</p>}
-        {!chapter && (
+        <Transcript {...{draft,setDraft,turns,remember}} />
+        {!chapter && !pilot && (
           <details className="workspace-detail">
             <summary>{t("Recent conversations")}</summary>
             <Action onClick={() => setDraft('')}>{t("New Conversation")}</Action>
@@ -83,8 +93,8 @@ export function Frank({ chapterId, draft, setDraft, pilot }: Draft & { chapterId
         {chapter ? (
           <div>
             {chapter[0] === 'prologue' && <p>{t(curriculum.COURSE_INTRO)}</p>}
-            <p>{t(chapter[1][1])}</p>
-            <ol>{chapter[1][2].map((topic) => <li key={topic}>{t(topic)}</li>)}</ol>
+            {progress ?? <><p>{t(chapter[1][1])}</p>
+            <ol>{chapter[1][2].map((topic) => <li key={topic}>{t(topic)}</li>)}</ol></>}
           </div>
         ) : null}
       </>
@@ -114,11 +124,11 @@ function Composer({ label, draft, setDraft, notice, agent = 'Frank' }: {
   )
 }
 
-export function MiruChat({ openPlanning, draft, setDraft, pilot }: Draft & { openPlanning: () => void }) {
+export function MiruChat({ openPlanning, draft, setDraft, pilot, turns, remember }: Draft & { openPlanning: () => void }) {
   const t = useText()
   const [consent, setConsent] = useState(false)
   return (
-    <Conversation history={<><p className="conversation-intro">{t("Coordinate engineering work with Miru.")}</p><Action onClick={openPlanning}>{t("Task Planning")}</Action></>}>
+    <Conversation history={<><p className="conversation-intro">{t("Coordinate engineering work with Miru.")}</p><Action onClick={openPlanning}>{t("Task Planning")}</Action><Transcript {...{draft,setDraft,turns,remember}} /></>}>
       {pilot ?? (consent || sandbox ? (
         <Composer agent="Miru" label={t("Ask Miru about your engineering work")} draft={draft} setDraft={setDraft}
           notice={t("Draft only. Sending and attachments are unavailable.")} />
@@ -132,7 +142,7 @@ export function MiruChat({ openPlanning, draft, setDraft, pilot }: Draft & { ope
   )
 }
 
-export function ApiManagement() {
+export function ApiManagement({provider}:{provider?:ReactNode}) {
   const t = useText()
   const [status, setStatus] = useState('')
   const [checking, setChecking] = useState(false)
@@ -158,10 +168,10 @@ export function ApiManagement() {
         <button className="compact-button" type="button" disabled={checking} onClick={checkAnalyzer}>{t("Check connection")}</button>
         <p role="status">{t(status)}</p>
       </section>
-      <section className="settings-group">
+      {provider ?? <section className="settings-group">
         <h3>{t("AI providers")}</h3>
         <p>{t("Frank and Miru require server-side provider configuration. Provider management is pending.")}</p>
-      </section>
+      </section>}
     </>
   )
 }
