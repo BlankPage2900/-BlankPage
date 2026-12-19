@@ -5,7 +5,11 @@ const fs = require('node:fs')
 const path = require('node:path')
 const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'wrangler.jsonc'), 'utf8')
   .replace(/^\s*\/\/.*$/gm, ''))
-assert.equal(config.workers_dev, false)
+const approvedService = process.argv[3]
+assert.equal(config.workers_dev, Boolean(approvedService))
+assert.deepEqual(config.vpc_services ?? [], approvedService
+  ? [{binding: 'BLANKPAGE_BACKEND', service_id: approvedService}] : [])
+assert.ok(!config.vpc_networks)
 assert.equal(config.preview_urls, false)
 assert.ok(!config.assets && !config.vars?.PUBLIC_DEMO)
 const upstream = 'https://tunnel.invalid'

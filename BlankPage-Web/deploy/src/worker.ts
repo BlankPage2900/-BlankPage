@@ -1,6 +1,7 @@
 import { publicApi } from './public-api.mjs'
 
 interface Environment {
+  BLANKPAGE_BACKEND?: { fetch(url: string, init: RequestInit): Promise<Response> }
   API_ORIGIN?: string
   GATEWAY_SECRET?: string
   ACCESS_CLIENT_ID?: string
@@ -59,24 +60,33 @@ async function dispatch(request: Request, env: Environment): Promise<Response> {
       error_zh: '注册暂未开放。',
     }, { status: 403, headers: { 'Cache-Control': 'no-store' } })
   }
-  if (!env.API_ORIGIN && env.PUBLIC_DEMO === 'true' && !env.GATEWAY_SECRET) {
+  const backend = env.BLANKPAGE_BACKEND
+  if (!backend && !env.API_ORIGIN && env.PUBLIC_DEMO === 'true' && !env.GATEWAY_SECRET) {
     return publicApi(incoming, request.method)
   }
-  const origin = URL.parse(env.API_ORIGIN ?? '')
-  if (!env.ACCESS_CLIENT_ID || !env.ACCESS_CLIENT_SECRET ||
-      !/^[\x21-\x7e]+$/.test(env.ACCESS_CLIENT_ID) || !/^[\x21-\x7e]+$/.test(env.ACCESS_CLIENT_SECRET) ||
-      !env.GATEWAY_SECRET || !/^[a-f0-9]{64}$/.test(env.GATEWAY_SECRET) ||
-      origin?.protocol !== 'https:' || origin.origin !== env.API_ORIGIN || origin.origin === incoming.origin ||
-      origin.port || !origin.hostname.includes('.') || origin.hostname.endsWith('.hf.space') ||
-      origin.hostname.endsWith('.trycloudflare.com')) {
+  if (!env.GATEWAY_SECRET || !/^[a-f0-9]{64}$/.test(env.GATEWAY_SECRET)) {
     return Response.json({ error: 'The API service is unavailable.' }, { status: 503 })
   }
 
-  const target = new URL(incoming.pathname + incoming.search, origin.origin)
   const headers = new Headers()
   headers.set('X-BlankPage-Gateway', env.GATEWAY_SECRET)
-  headers.set('CF-Access-Client-Id', env.ACCESS_CLIENT_ID)
-  headers.set('CF-Access-Client-Secret', env.ACCESS_CLIENT_SECRET)
+  let target: URL
+  if (backend) {
+    // The VPC Service pins the connector, host and port. Never use global fetch here.
+    target = new URL(incoming.pathname + incoming.search, 'http://127.0.0.1:8000')
+  } else {
+    const origin = URL.parse(env.API_ORIGIN ?? '')
+    if (!env.ACCESS_CLIENT_ID || !env.ACCESS_CLIENT_SECRET ||
+        !/^[\x21-\x7e]+$/.test(env.ACCESS_CLIENT_ID) || !/^[\x21-\x7e]+$/.test(env.ACCESS_CLIENT_SECRET) ||
+        origin?.protocol !== 'https:' || origin.origin !== env.API_ORIGIN || origin.origin === incoming.origin ||
+        origin.port || !origin.hostname.includes('.') || origin.hostname.endsWith('.hf.space') ||
+        origin.hostname.endsWith('.trycloudflare.com')) {
+      return Response.json({ error: 'The API service is unavailable.' }, { status: 503 })
+    }
+    target = new URL(incoming.pathname + incoming.search, origin.origin)
+    headers.set('CF-Access-Client-Id', env.ACCESS_CLIENT_ID)
+    headers.set('CF-Access-Client-Secret', env.ACCESS_CLIENT_SECRET)
+  }
   const sessions = request.headers.get('cookie')?.split(';')
     .map(item => item.trim()).filter(item => item.startsWith('blankpage_session='))
   if (sessions?.length === 1) headers.set('cookie', sessions[0])
@@ -85,9 +95,10 @@ async function dispatch(request: Request, env: Environment): Promise<Response> {
     if (value !== null) headers.set(name, value)
   }
   try {
-    const upstream = await fetch(target, {
+    const init: RequestInit = {
       method: request.method, headers, body: request.body, redirect: 'manual', cache: 'no-store',
-    })
+    }
+    const upstream = backend ? await backend.fetch(target.href, init) : await fetch(target, init)
     if (upstream.status >= 500 || (upstream.status >= 300 && upstream.status < 400) ||
         upstream.headers.get('content-type')?.toLowerCase().includes('text/html')) {
       return Response.json({ error: 'The API service is unavailable.' }, { status: 502 })

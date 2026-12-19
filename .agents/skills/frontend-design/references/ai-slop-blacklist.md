@@ -1,82 +1,83 @@
-# AI Slop Blacklist — 공유 디자인 안티패턴
+# AI Slop Blacklist — Shared Design Anti-Patterns
 
-> 이 파일은 `frontend-design`, `ui-ux-auditor`, `design-plan(aphrodite)` 등 디자인 관련 스킬이 공유합니다.
-> 출처: gstack design methodology + OpenAI "Designing Delightful Frontends" (2026) + 자체 축적
+> Design skills including `frontend-design`, `ui-ux-auditor`, and `design-plan` (Aphrodite) share this file.
+> Sources include the gstack design methodology, OpenAI’s “Designing Delightful Frontends” (2026), and lessons from our own design work.
 
 ---
 
-## AI Slop 10항목 블랙리스트
+## 10 AI Slop Patterns to Avoid
 
-"사람 디자이너가 존경받는 스튜디오에서 이걸 출시할까?" — 이 테스트를 통과하지 못하면 AI slop입니다.
+“Would a human designer at a respected studio ship this?” If the design fails this test, it qualifies as AI slop.
 
-| # | 패턴 | 왜 나쁜가 | 대안 |
+| # | Pattern | Why it fails | Alternative |
 |---|------|----------|------|
-| 1 | **보라/인디고 그라데이션** (blue-to-purple) | AI 생성 기본값의 상징 | 단색 액센트 + 뉴트럴. 그라데이션이 필요하면 브랜드 기반 |
-| 2 | **3열 피처 그리드** (아이콘+원형 배경+제목+2줄 설명, 3개 대칭) | 가장 인식하기 쉬운 AI 레이아웃 | 비대칭 그리드, 지그재그, 가로 스크롤, 벤토 그리드 |
-| 3 | **원형 배경 아이콘** (colored-circle 안에 아이콘 장식) | SaaS 스타터 템플릿 냄새 | 아이콘만 사용하거나, 의미 있는 일러스트 |
-| 4 | **전부 가운데 정렬** (`text-align: center` 남발) | 시선 흐름(F-pattern) 파괴, 좌측 편향(69% 주목) 무시 | 좌측 정렬 기본, 의도적 센터링은 Hero CTA만 |
-| 5 | **균일한 둥근 모서리** (모든 요소에 같은 border-radius) | 시각적 위계 없음 | 위계별 radius: 버튼 sm, 카드 md, 모달 lg |
-| 6 | **장식용 블롭/웨이브/서클 SVG** | 내용이 부족한 걸 장식으로 숨김 | 빈 섹션은 더 나은 콘텐츠로 채우기 |
-| 7 | **이모지를 디자인 요소로 사용** | 아마추어 느낌 | Radix Icons, Phosphor Icons, Lucide, 커스텀 SVG |
-| 8 | **카드 좌측 색상 보더** (`border-left: 3px solid accent`) | 대시보드 템플릿의 클리셰 | 서브틀한 배경색 차이 또는 아이콘으로 구분 |
-| 9 | **제네릭 히어로 카피** ("Welcome to X", "Unlock the power of...", "Your all-in-one solution") | 아무 말도 안 하는 카피 | 구체적 가치 제안 1문장 |
-| 10 | **쿠키커터 섹션 리듬** (Hero→3피처→추천사→가격→CTA, 모든 섹션 같은 높이) | 예측 가능한 구조 = 스크롤 중단 | 섹션별 높이/밀도 변화, 의외의 레이아웃 전환 |
+| 1 | **Purple or indigo gradients** (blue to purple) | A hallmark of default AI-generated designs | Pair a solid accent color with neutrals. If a gradient is necessary, base it on the brand palette. |
+| 2 | **Three-column feature grid** (three symmetrical blocks, each with an icon on a circle, a heading, and two lines of description) | The most recognizable AI-generated layout | Use an asymmetric grid, a zigzag layout, horizontal scrolling, or a bento grid. |
+| 3 | **Icons on circular backgrounds** (decorative icons inside colored circles) | Looks like a SaaS starter template | Use standalone icons or meaningful illustrations. |
+| 4 | **Centering everything** (overusing `text-align: center`) | Disrupts the F-shaped scanning pattern and ignores the bias toward the left side, which gets 69% of attention | Left-align by default. Reserve intentional centering for the hero CTA. |
+| 5 | **Uniform rounded corners** (the same `border-radius` on every element) | Removes visual hierarchy | Match the radius to the hierarchy. Use sm for buttons, md for cards, and lg for modals. |
+| 6 | **Decorative SVG blobs, waves, or circles** | Decoration masks a lack of substance | Fill sparse sections with better content. |
+| 7 | **Emoji as design elements** | Looks amateurish | Use Radix Icons, Phosphor Icons, Lucide, or custom SVGs. |
+| 8 | **Colored left borders on cards** (`border-left: 3px solid accent`) | A dashboard template cliché | Distinguish cards with subtle differences in background color or with icons. |
+| 9 | **Generic hero copy** (“Welcome to X”, “Unlock the power of...”, “Your all-in-one solution”) | Communicates no meaningful information | State a specific value proposition in one sentence. |
+| 10 | **Cookie-cutter section rhythm** (hero → three features → testimonials → pricing → CTA, all sections the same height) | Predictability makes people stop scrolling | Vary section height and density. Introduce unexpected changes in layout. |
 
 ---
 
-## Hard Rejection 7개 (즉시 실패)
+## 7 Hard Rejections (Automatic Failure)
 
-디자인 리뷰 시 아래 항목이 발견되면 해당 화면은 **즉시 재작업** 대상:
+If a design review identifies any of these patterns, **rework the affected screen immediately**.
 
-| # | 패턴 | 분류 |
+| # | Pattern | Applies to |
 |---|------|------|
-| 1 | 제네릭 SaaS 카드 그리드가 첫 인상 | LANDING / APP |
-| 2 | 아름다운 이미지 + 약한 브랜드 (이미지에 기대는 디자인) | LANDING |
-| 3 | 강한 헤드라인 + 명확한 액션 없음 | LANDING |
-| 4 | 텍스트 뒤에 복잡한 이미지 (가독성 파괴) | LANDING |
-| 5 | 같은 무드 문구를 반복하는 섹션들 | LANDING |
-| 6 | 내러티브 없는 캐러셀 | LANDING / APP |
-| 7 | 레이아웃 대신 카드를 쌓은 앱 UI | APP |
+| 1 | A generic SaaS card grid makes the first impression | LANDING / APP |
+| 2 | Beautiful imagery carries the design while the brand remains weak | LANDING |
+| 3 | A strong headline offers no clear action | LANDING |
+| 4 | A busy image behind text makes it hard to read | LANDING |
+| 5 | Section after section repeats the same mood-setting phrases | LANDING |
+| 6 | A carousel has no narrative | LANDING / APP |
+| 7 | Stacked cards take the place of a deliberate app layout | APP |
 
 ---
 
-## 폰트 블랙리스트
+## Font Blacklist
 
-### 절대 사용 금지
+### Never use
 
-Papyrus, Comic Sans, Lobster, Impact, Jokerman, Bleeding Cowboys, Permanent Marker, Bradley Hand, Brush Script, Hobo, Trajan, Courier New (본문용)
+Papyrus, Comic Sans, Lobster, Impact, Jokerman, Bleeding Cowboys, Permanent Marker, Bradley Hand, Brush Script, Hobo, Trajan, Courier New (for body text)
 
-### 과사용 — 프라이머리 폰트로 사용 금지
+### Overused fonts to avoid as primary typefaces
 
-> 보조/폴백으로는 허용하나, 메인 폰트로 쓰면 제네릭해 보임
+> Use these only as secondary or fallback fonts. They make a design look generic when used as the primary typeface.
 
 Inter, Roboto, Arial, Helvetica, Open Sans, Lato, Montserrat, Poppins
 
-### 카테고리별 추천 대안
+### Recommended alternatives by category
 
-| 용도 | 추천 폰트 |
+| Use | Recommended fonts |
 |------|----------|
-| 코드/데이터 | JetBrains Mono, Space Mono, IBM Plex Mono, Fira Code |
-| 에디토리얼/콘텐츠 | Playfair Display, Fraunces, Newsreader, Source Serif |
-| 모던 스타트업 | Clash Display, Satoshi, Cabinet Grotesk, Bricolage Grotesque |
-| 기술/전문 | IBM Plex family, Space Grotesk, DM Sans |
-| 한글 | Pretendard, SUIT, Noto Sans KR (보조), Wanted Sans |
-| 럭셔리/프리미엄 | Geist, Outfit, Plus Jakarta Sans |
+| Code and data | JetBrains Mono, Space Mono, IBM Plex Mono, Fira Code |
+| Editorial and content | Playfair Display, Fraunces, Newsreader, Source Serif |
+| Modern startups | Clash Display, Satoshi, Cabinet Grotesk, Bricolage Grotesque |
+| Technical and professional | IBM Plex family, Space Grotesk, DM Sans |
+| Korean text | Pretendard, SUIT, Noto Sans KR (secondary), Wanted Sans |
+| Luxury and premium brands | Geist, Outfit, Plus Jakarta Sans |
 
 ---
 
-## 적용 가이드
+## How to apply the checklist
 
-### frontend-design에서
+### frontend-design
 
-코드 생성 시 위 블랙리스트를 자동 적용. 기존 `Banned Patterns` 섹션과 병행 참조.
+Apply the blacklist automatically when generating code. Consult the existing `Banned Patterns` section alongside it.
 
-### ui-ux-auditor에서
+### ui-ux-auditor
 
-감사 시 "Area 9: AI Slop 탐지" 추가 영역으로 활용:
-- 10항목 블랙리스트 grep/시각 확인
-- Hard Rejection 7개 확인 → 발견 시 P0 (Critical)
+Include “Area 9: AI Slop Detection” as an additional audit area.
 
-### design-plan (Aphrodite)에서
+- Use grep and visual inspection to check all 10 patterns.
+- Check all 7 hard rejections. Classify any match as P0 (Critical).
 
-`Validate the Experience` 검증 단계(Phase 6)에서 이 블랙리스트를 평가 기준에 포함.
+### design-plan (Aphrodite)
+
+Include this blacklist in the evaluation criteria for Phase 6, `Validate the Experience`.

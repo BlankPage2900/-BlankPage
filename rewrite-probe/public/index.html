@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="probe-page" content="synthetic">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Rewrite compatibility</title>
+<style>
+body{max-width:42rem;margin:6vh auto;padding:0 1rem;font:16px/1.5 system-ui;color:#161616}
+button{background:#171717;color:white;padding:.75rem 1rem;border:0;font:inherit;cursor:pointer}
+button:disabled{opacity:.6}ol{padding-left:1.8rem}li{padding:.5rem;border-bottom:1px solid #ddd}
+[data-pass=false]{color:#98220e}output{display:block;font-weight:600;margin-top:1rem}
+</style>
+<h1>Rewrite compatibility</h1>
+<p>Use a fresh test browser profile. This check sends synthetic data to this site's API and sets a five-minute test cookie.</p>
+<button id="run">Run checks</button>
+<output id="summary" aria-live="polite">Ready</output>
+<ol id="results"></ol>
+<script type="module" src="/run.js"></script>
+</html>

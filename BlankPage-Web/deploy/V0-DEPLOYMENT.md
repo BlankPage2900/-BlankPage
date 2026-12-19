@@ -5,6 +5,59 @@ Cloudflare intercepts /api and /api/* before Render's SPA fallback. The Worker
 forwards allowlisted requests to a separate Access-protected named tunnel.
 Keep the D1 pilot and its identity store separate. Google Drive remains deferred.
 
+## Alternative cutover without a domain (requires separate live approval)
+
+Use this section instead of the custom-domain cutover below for a Render
+external rewrite. The checked-in deployment settings remain closed. The gateway
+uses the private service only when explicitly bound as `BLANKPAGE_BACKEND`.
+That binding takes precedence over the Access hostname and never retries over
+public HTTPS. Without the binding, the existing Access configuration still
+applies. Do not enable the demo flag. The private service replaces the upstream
+Access policy on this path, so review the binding and its permissions before use.
+
+1. On Windows use the protected factory and private data directory described
+   in steps 3–4 below. Keep the existing service identity for DPAPI. Set the
+   public origin to the exact HTTPS Render site origin. Verify direct requests
+   without gateway authentication get 403. Do not publish a Tunnel hostname
+   or add a public ingress rule for this path.
+2. In [Workers VPC](https://developers.cloudflare.com/workers-vpc/get-started/)
+   check the existing tunnel and its connectors. Require QUIC over outbound
+   UDP 7844, cloudflared 2025.7.0 or later, and the same loopback backend
+   on every connector. Stop if billing or a replacement tunnel is requested.
+   Under VPC Services select Create, choose HTTP, name it
+   `blankpage-starlette`, select `blankpage-tunnel`, enter IPv4
+   `127.0.0.1`, custom HTTP port 8000 only, and use the tunnel resolver if
+   prompted. Select Create service. Record the service ID, not the tunnel UUID.
+3. Before a separately authorized release, declare one top-level
+   `vpc_services` entry in `wrangler.jsonc` with `binding` set to
+   `BLANKPAGE_BACKEND` and `service_id` set to the returned ID.
+   Set `workers_dev` to true only for the approved public gateway, keep
+   `preview_urls` false and verify the existing Worker and Windows service
+   share `GATEWAY_SECRET` through private configuration. No Access credentials
+   are sent over VPC. Confirm the deploy identity can bind the service.
+4. Confirm the exact workers.dev hostname in Settings → Domains & Routes.
+   Prepare these Render **Rewrite** rules in `render.yaml` in order, replacing HOST.
+
+   | Source | Destination |
+   | --- | --- |
+   | `/api` | `https://HOST/api` |
+   | `/api/*` | `https://HOST/api/*` |
+   | `/*` | `/index.html` |
+
+5. Before releasing either change, run the offline checks below. For this
+   variant only, pass the independently reviewed values as positional arguments
+   to `python -I -B deploy/check_release.py DIST EXPECTED_SHA SERVICE_ID HOST`
+   and `node deploy/worker-runtime.cjs BUNDLE SERVICE_ID`. HOST is the hostname
+   without scheme. Without these arguments the checks require closed settings.
+   Keep Blueprint and dashboard rules consistent. Verify on an isolated site
+   first with synthetic data. Require JSON 401 for a guest session, exact
+   Origin preservation, login cookie round-trip, refresh, DELETE logout,
+   raw octet-stream upload with encoded filename, PNG download integrity
+   and no cross-user cache reuse. The Worker is directly reachable and cannot
+   rely on Render as proof of identity. If any check fails, stop cutover and
+   restore the previous matched site and Worker configurations. Keep Windows
+   private and never fall back to an unauthenticated origin.
+
 ## Prepare offline
 
 Read the [release inventory and acceptance checklist](RELEASE-CANDIDATE.md)

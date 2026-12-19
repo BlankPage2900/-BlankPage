@@ -2,6 +2,12 @@
   "name": "blankpage-api-gateway",
   "main": "src/worker.ts",
   "compatibility_date": "2026-12-11",
+  "vpc_services": [
+    {
+      "binding": "BLANKPAGE_BACKEND",
+      "service_id": "01a28891-1ad0-7872-b26f-d3f83c58cd29"
+    }
+  ],
   // Bind the approved hostname's API paths at cutover. No public fallback URL.
   "workers_dev": false,
   "preview_urls": false

@@ -1,4 +1,4 @@
-// Launched by test_gateway.py. Replace only the HTTPS tunnel transport.
+// Launched by test_gateway.py. Both tunnel transports use the isolated Uvicorn port.
 import assert from 'node:assert/strict'
 import {writeFileSync} from 'node:fs'
 import {join} from 'node:path'
@@ -21,6 +21,22 @@ const transport = globalThis.fetch = (url, init) => {
   assert.ok(!init.headers.get('cookie')?.includes('unrelated'))
   return send(local + url.pathname + url.search, {...init, duplex: 'half'})
 }
+const vpc = {
+  GATEWAY_SECRET: env.GATEWAY_SECRET,
+  BLANKPAGE_BACKEND: {
+    fetch(input, init) {
+      const url = new URL(input)
+      assert.equal(url.origin, 'http://127.0.0.1:8000')
+      assert.equal(init.redirect, 'manual')
+      assert.equal(init.cache, 'no-store')
+      assert.ok(init.headers.get('x-blankpage-gateway') === env.GATEWAY_SECRET)
+      for (const key of ['cf-access-client-id', 'cf-access-client-secret', 'authorization']) {
+        assert.ok(!init.headers.has(key))
+      }
+      return send(local + url.pathname + url.search, {...init, duplex: 'half'})
+    },
+  },
+}
 let cookie = ''
 async function call(path, status, method = 'GET', data, source = origin, config = env) {
   const raw = typeof data === 'string'
@@ -40,6 +56,28 @@ async function login(username) {
   cookie = value.split(';')[0]
 }
 await call('session', 503, 'GET', undefined, origin, {})
+await call('session', 503, 'GET', undefined, origin, {GATEWAY_SECRET: env.GATEWAY_SECRET})
+await call('session', 503, 'GET', undefined, origin, {BLANKPAGE_BACKEND: vpc.BLANKPAGE_BACKEND})
+await call('session', 401, 'GET', undefined, origin, vpc)
+await call('session', 403, 'POST', {}, 'https://wrong.invalid', vpc)
+await call('accounts', 403, 'POST', {}, origin, vpc)
+await call('session/chat', 404, 'GET', undefined, origin, vpc)
+await call('projects', 405, 'DELETE', undefined, origin, vpc)
+let publicRequests = 0
+globalThis.fetch = () => { publicRequests++; throw Error('Unexpected public fetch') }
+try {
+  for (const fetch of [
+    async () => { throw Error('offline') },
+    async () => Response.redirect('https://invalid.test'),
+    async () => new Response('unexpected', {headers:{'content-type':'text/html'}}),
+  ]) {
+    await call('session', 502, 'GET', undefined, origin, {...env, BLANKPAGE_BACKEND: {fetch}})
+  }
+  assert.equal(publicRequests, 0)
+} finally {
+  globalThis.fetch = transport
+}
+console.log('PASS private service binding, gateway authentication, origin checks and no public retry')
 await call('session', 503, 'GET', undefined, origin, {...env, ACCESS_CLIENT_SECRET: ''})
 for (const API_ORIGIN of [origin, 'http://invalid.test', 'https://test.trycloudflare.com', 'https://bad.test/path']) {
   await call('session', 503, 'GET', undefined, origin, {...env, API_ORIGIN})
@@ -159,7 +197,7 @@ globalThis.fetch = transport
 await call('session', 200)
 if (process.argv[3]) {
   const { browserCheck } = await import('./gateway-browser.mjs')
-  await browserCheck(worker, env, origin, process.argv[3])
+  await browserCheck(worker, vpc, origin, process.argv[3])
 }
 await login('Alpha')
 writeFileSync(join(process.env.BLANKPAGE_DATA_ROOT, 'restart.cookie'), cookie, {flag: 'wx'})

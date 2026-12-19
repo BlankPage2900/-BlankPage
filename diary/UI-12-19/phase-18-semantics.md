@@ -1,0 +1,1484 @@
+> Historical snapshot of `docs/ui-audit/phase-18/semantics.txt` · Record date Unknown
+
+# phase-18-semantics
+
+````text
+# welcome
+- link "Skip to main content":
+  - /url: "#main-content"
+- main:
+  - region "空白 Blank Page":
+    - heading "空白 Blank Page" [level=2]
+    - paragraph: 一个平台，一片天空，一张白纸。
+    - button "Register"
+    - button "Login"
+    - button "Open Frank"
+
+# sign-in
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+- main:
+  - region "Log in":
+    - heading "Log in" [level=2]
+    - paragraph: 空白 Blank Page
+    - paragraph: Login is unavailable. Preview only. Use sample details.
+    - text: Username
+    - textbox "Username":
+      - /placeholder: Enter username
+    - text: Password
+    - textbox "Password":
+      - /placeholder: Enter password
+    - button "Login" [disabled]
+    - text: New to Blank Page?
+    - button "Register"
+    - button "Back"
+
+# register
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+- main:
+  - region "Create your account":
+    - heading "Create your account" [level=2]
+    - paragraph: 空白 Blank Page
+    - paragraph: Registration is unavailable. Preview only. Use sample details.
+    - text: Username
+    - textbox "Username":
+      - /placeholder: Enter username
+    - text: Password
+    - textbox "Password":
+      - /placeholder: Enter password
+    - text: Confirm password
+    - textbox "Confirm password"
+    - button "Terms & Conditions"
+    - checkbox "I have read and agree to the Terms & Conditions."
+    - text: I have read and agree to the Terms & Conditions.
+    - button "Register" [disabled]
+    - text: Already have an account?
+    - button "Sign In"
+    - button "Back"
+
+# terms
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+- main:
+  - region "Terms & Conditions":
+    - dialog "Terms & Conditions":
+      - heading "Terms & Conditions" [level=2]
+      - paragraph: Terms have not yet been published. Registration is unavailable.
+      - button "Close"
+
+# conversation
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Frank / Conversation Mode
+  - navigation "Global controls":
+    - button "Open Creator Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Frank navigation":
+    - button "Conversation Mode"
+    - group: Learning Mode
+    - button "My Files unavailable" [disabled]: My Files
+    - button "Fun Fact Magazine"
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "Conversation":
+    - heading "Conversation" [level=2]
+    - region "Conversation history":
+      - paragraph: Explore a semiconductor question with Frank.
+      - group: Recent conversations
+    - paragraph: Draft only. Sending and attachments are unavailable.
+    - button "Attach" [disabled]
+    - textbox "Ask Frank something":
+      - /placeholder: Ask Frank something…
+    - button "Send" [disabled]
+
+# course-prologue
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Frank / Learning Mode
+  - navigation "Global controls":
+    - button "Open Creator Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Frank navigation":
+    - button "Conversation Mode"
+    - group:
+      - text: Learning Mode
+      - button "序章：半导体的世界"
+      - button "第一章：半导体的历史与基础"
+      - button "第二章：如何制造晶体管？"
+      - button "第三章：计算用的数字半导体"
+      - button "第四章：各种半导体记忆体"
+      - button "第五章：半导体的各种应用"
+    - button "My Files unavailable" [disabled]: My Files
+    - button "Fun Fact Magazine"
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "序章：半导体的世界":
+    - heading "序章：半导体的世界" [level=2]
+    - region "Conversation history":
+      - paragraph: 现代半导体产业规模庞大，但早期的小型团队已经能够制造许多产品。从早期晶体管到今天的 CMOS 处理器，制造越来越精密，许多核心原理仍然相通。这门课从历史与基础原理出发，带你理解这些技术怎样走进日常生活。
+      - paragraph: 从日常生活出发，对半导体建立整体认识。
+      - list:
+        - listitem: 什么是半导体？
+        - listitem: 为什么我们的世界需要半导体？
+        - listitem: 半导体有哪些种类？
+        - listitem: 半导体是如何制造的？
+        - listitem: 半导体存在于我们生活中的哪些地方？
+    - paragraph: Draft only. Replies, attachments and progress saving are unavailable.
+    - button "Attach" [disabled]
+    - textbox "Ask Frank something":
+      - /placeholder: Ask Frank something…
+    - button "Send" [disabled]
+
+# course-history
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Frank / Learning Mode
+  - navigation "Global controls":
+    - button "Open Creator Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Frank navigation":
+    - button "Conversation Mode"
+    - group:
+      - text: Learning Mode
+      - button "序章：半导体的世界"
+      - button "第一章：半导体的历史与基础"
+      - button "第二章：如何制造晶体管？"
+      - button "第三章：计算用的数字半导体"
+      - button "第四章：各种半导体记忆体"
+      - button "第五章：半导体的各种应用"
+    - button "My Files unavailable" [disabled]: My Files
+    - button "Fun Fact Magazine"
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "第一章：半导体的历史与基础":
+    - heading "第一章：半导体的历史与基础" [level=2]
+    - region "Conversation history":
+      - paragraph: 认识早期器件及改变材料导电性的基本方法。
+      - list:
+        - listitem: 早期的半导体
+        - listitem: 温度与杂质对半导体的影响
+        - listitem: 利用柴克拉斯基法制造硅晶体
+        - listitem: 自由电子与空穴
+        - listitem: 通过掺杂改变半导体的性质
+        - listitem: 半导体在整流器与检测器中的应用
+        - listitem: 钻石也可以是一种半导体
+        - listitem: 用于高速晶体管与 LED 的半导体
+    - paragraph: Draft only. Replies, attachments and progress saving are unavailable.
+    - button "Attach" [disabled]
+    - textbox "Ask Frank something":
+      - /placeholder: Ask Frank something…
+    - button "Send" [disabled]
+
+# course-transistors
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Frank / Learning Mode
+  - navigation "Global controls":
+    - button "Open Creator Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Frank navigation":
+    - button "Conversation Mode"
+    - group:
+      - text: Learning Mode
+      - button "序章：半导体的世界"
+      - button "第一章：半导体的历史与基础"
+      - button "第二章：如何制造晶体管？"
+      - button "第三章：计算用的数字半导体"
+      - button "第四章：各种半导体记忆体"
+      - button "第五章：半导体的各种应用"
+    - button "My Files unavailable" [disabled]: My Files
+    - button "Fun Fact Magazine"
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "第二章：如何制造晶体管？":
+    - heading "第二章：如何制造晶体管？" [level=2]
+    - region "Conversation history":
+      - paragraph: 认识晶体管如何工作，以及如何制造晶体管。
+      - list:
+        - listitem: 发明晶体管的三位人物
+        - listitem: 晶体管的工作原理
+        - listitem: 高频晶体管
+        - listitem: 硅晶体管成为主流的时代
+        - listitem: 平面晶体管技术
+        - listitem: 现代主流晶体管 MOSFET
+        - listitem: 半导体器件的制造方法：把电路设计转移到半导体基板上，以及通过杂质扩散制造晶体管
+    - paragraph: Draft only. Replies, attachments and progress saving are unavailable.
+    - button "Attach" [disabled]
+    - textbox "Ask Frank something":
+      - /placeholder: Ask Frank something…
+    - button "Send" [disabled]
+
+# course-digital
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Frank / Learning Mode
+  - navigation "Global controls":
+    - button "Open Creator Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Frank navigation":
+    - button "Conversation Mode"
+    - group:
+      - text: Learning Mode
+      - button "序章：半导体的世界"
+      - button "第一章：半导体的历史与基础"
+      - button "第二章：如何制造晶体管？"
+      - button "第三章：计算用的数字半导体"
+      - button "第四章：各种半导体记忆体"
+      - button "第五章：半导体的各种应用"
+    - button "My Files unavailable" [disabled]: My Files
+    - button "Fun Fact Magazine"
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "第三章：计算用的数字半导体":
+    - heading "第三章：计算用的数字半导体" [level=2]
+    - region "Conversation history":
+      - paragraph: 理解 0 和 1 如何成为数字运算和处理器的基础。
+      - list:
+        - listitem: 数字处理不可缺少的电路
+        - listitem: 由 NMOS 与 PMOS 构成的 CMOS
+        - listitem: CMOS 电路的计算机制
+        - listitem: 如何只利用 0 和 1 进行复杂计算
+        - listitem: IC 与 LSI：在同一半导体基板上形成的电子电路
+        - listitem: MPU 的诞生
+        - listitem: 摩尔定律：半导体还能持续微缩吗？
+        - listitem: System LSI 的制造方法
+    - paragraph: Draft only. Replies, attachments and progress saving are unavailable.
+    - button "Attach" [disabled]
+    - textbox "Ask Frank something":
+      - /placeholder: Ask Frank something…
+    - button "Send" [disabled]
+
+# course-memory
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Frank / Learning Mode
+  - navigation "Global controls":
+    - button "Open Creator Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Frank navigation":
+    - button "Conversation Mode"
+    - group:
+      - text: Learning Mode
+      - button "序章：半导体的世界"
+      - button "第一章：半导体的历史与基础"
+      - button "第二章：如何制造晶体管？"
+      - button "第三章：计算用的数字半导体"
+      - button "第四章：各种半导体记忆体"
+      - button "第五章：半导体的各种应用"
+    - button "My Files unavailable" [disabled]: My Files
+    - button "Fun Fact Magazine"
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "第四章：各种半导体记忆体":
+    - heading "第四章：各种半导体记忆体" [level=2]
+    - region "Conversation history":
+      - paragraph: 认识不同存储器如何保存数据及各自的用途。
+      - list:
+        - listitem: ROM 与 RAM
+        - listitem: 作为计算机主记忆体的 DRAM
+        - listitem: DRAM 的结构：MOSFET 与电容器
+        - listitem: 使用 Flip-Flop 的 SRAM
+        - listitem: 用于 USB 与记忆卡的 Flash Memory
+        - listitem: NAND 型与 NOR 型 Flash Memory
+        - listitem: 目标是取代 DRAM 与 Flash Memory 的下一代记忆体
+        - listitem: 通用记忆体的应用
+    - paragraph: Draft only. Replies, attachments and progress saving are unavailable.
+    - button "Attach" [disabled]
+    - textbox "Ask Frank something":
+      - /placeholder: Ask Frank something…
+    - button "Send" [disabled]
+
+# course-applications
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Frank / Learning Mode
+  - navigation "Global controls":
+    - button "Open Creator Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Frank navigation":
+    - button "Conversation Mode"
+    - group:
+      - text: Learning Mode
+      - button "序章：半导体的世界"
+      - button "第一章：半导体的历史与基础"
+      - button "第二章：如何制造晶体管？"
+      - button "第三章：计算用的数字半导体"
+      - button "第四章：各种半导体记忆体"
+      - button "第五章：半导体的各种应用"
+    - button "My Files unavailable" [disabled]: My Files
+    - button "Fun Fact Magazine"
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "第五章：半导体的各种应用":
+    - heading "第五章：半导体的各种应用" [level=2]
+    - region "Conversation history":
+      - paragraph: 了解半导体如何用于能源、照明、光学、通信与工业。
+      - list:
+        - listitem: 太阳能电池如何将阳光转换为电能
+        - listitem: LED 如何直接将电能转换为光
+        - listitem: 蓝光 LED 的突破性技术与相关诺贝尔奖发展
+        - listitem: 用于 CD、DVD、BD 与光通信的半导体激光器
+        - listitem: 数码相机的图像传感器
+        - listitem: 用于无线通信、放大微波信号的半导体器件
+        - listitem: 能够在高电压环境中工作的工业功率半导体
+    - paragraph: Draft only. Replies, attachments and progress saving are unavailable.
+    - button "Attach" [disabled]
+    - textbox "Ask Frank something":
+      - /placeholder: Ask Frank something…
+    - button "Send" [disabled]
+
+# magazine
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Frank / Conversation Mode
+  - navigation "Global controls":
+    - button "Open Creator Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Frank navigation":
+    - button "Conversation Mode"
+    - group: Learning Mode
+    - button "My Files unavailable" [disabled]: My Files
+    - button "Fun Fact Magazine"
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "Fun Fact Magazine":
+    - heading "Fun Fact Magazine" [level=2]
+    - region "Published articles":
+      - heading "Semiconductor articles" [level=3]
+      - paragraph: Published articles and fun facts require the publication API.
+    - button "Back"
+
+# miru-intro
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Miru / Creator Mode
+  - navigation "Global controls":
+    - button "Back to Learning Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Miru navigation":
+    - button "Miru Chat"
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - navigation "Creator tools":
+    - button "Task Panel"
+    - button "Fun Fact Magazine"
+    - button "Creator Mode"
+  - status:
+    - strong: Task Tracker
+    - text: No active task
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "Miru · Creator Mode":
+    - heading "Miru · Creator Mode" [level=2]
+    - paragraph: Miru（ミルー）helps plan engineering tasks and work with project datasets.
+    - button "Get started"
+    - button "Open Workspace"
+    - button "Back to Frank"
+
+# miru-chat
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Miru / Creator Mode
+  - navigation "Global controls":
+    - button "Back to Learning Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Miru navigation":
+    - button "Miru Chat"
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - navigation "Creator tools":
+    - button "Task Panel"
+    - button "Fun Fact Magazine"
+    - button "Creator Mode"
+  - status:
+    - strong: Task Tracker
+    - text: No active task
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "Miru Chat":
+    - heading "Miru Chat" [level=2]
+    - region "Conversation history":
+      - paragraph: Coordinate engineering work with Miru.
+      - button "Task Planning"
+    - paragraph: Sending and attachments are unavailable. You can draft a message locally.
+    - button "Enable local draft"
+
+# planning
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Miru / Creator Mode
+  - navigation "Global controls":
+    - button "Back to Learning Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Miru navigation":
+    - button "Miru Chat"
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - navigation "Creator tools":
+    - button "Task Panel"
+    - button "Fun Fact Magazine"
+    - button "Creator Mode"
+  - status:
+    - strong: Task Tracker
+    - text: No active task
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "Task Planning":
+    - heading "Task Planning" [level=2]
+    - text: Plan project
+    - combobox "Plan project" [disabled]:
+      - option "No project catalog connected" [selected]
+    - text: Dataset for the plan
+    - combobox "Dataset for the plan" [disabled]:
+      - option "Select a project first" [selected]
+    - text: Model for the plan
+    - combobox "Model for the plan" [disabled]:
+      - option "Select a project first" [selected]
+    - text: Engineering task
+    - textbox "Engineering task"
+    - button "Draft task plan" [disabled]
+    - heading "Approved plans" [level=3]
+    - text: Plan
+    - combobox "Plan" [disabled]:
+      - option "No task service connected" [selected]
+    - button "Plan review"
+    - button "Plan status"
+    - paragraph: Drafting requires Gemini and project APIs. Approved plans require the task API.
+    - button "Back"
+
+# plan-review
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Miru / Creator Mode
+  - navigation "Global controls":
+    - button "Back to Learning Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Miru navigation":
+    - button "Miru Chat"
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - navigation "Creator tools":
+    - button "Task Panel"
+    - button "Fun Fact Magazine"
+    - button "Creator Mode"
+  - status:
+    - strong: Task Tracker
+    - text: No active task
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "Plan Review":
+    - heading "Plan Review" [level=2]
+    - heading "Proposed steps and dependencies" [level=3]
+    - paragraph: A draft plan is required before steps can be reviewed or approved.
+    - button "Approve and run plan" [disabled]
+    - button "Discard draft" [disabled]
+    - paragraph: Plan validation, approval, and execution require the engineering task API.
+    - button "Back to task planning"
+
+# plan-status
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Miru / Creator Mode
+  - navigation "Global controls":
+    - button "Back to Learning Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Miru navigation":
+    - button "Miru Chat"
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - navigation "Creator tools":
+    - button "Task Panel"
+    - button "Fun Fact Magazine"
+    - button "Creator Mode"
+  - status:
+    - strong: Task Tracker
+    - text: No active task
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "Plan Status and Controls":
+    - heading "Plan Status and Controls" [level=2]
+    - text: Approved plan
+    - combobox "Approved plan" [disabled]:
+      - option "No execution service connected" [selected]
+    - group:
+      - text: Current plan
+      - paragraph: Step status, dependencies, and downloads appear when an approved task is loaded.
+    - group: Execution controls
+    - group: Plan revision
+    - paragraph: Execution controls, cancellation confirmation, revisions, and task artifacts require a connected task worker and persisted job state.
+    - button "Back"
+
+# workspace
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Miru / Creator Mode
+  - navigation "Global controls":
+    - button "Back to Learning Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Miru navigation":
+    - button "Miru Chat"
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - navigation "Creator tools":
+    - button "Task Panel"
+    - button "Fun Fact Magazine"
+    - button "Creator Mode"
+  - status:
+    - strong: Task Tracker
+    - text: No active task
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "Projects":
+    - heading "Projects" [level=2]
+    - paragraph: Open a project or start a new engineering workspace.
+    - button "Start a new project"
+    - button "Workspace History"
+    - table "Saved projects":
+      - caption: Saved projects
+      - rowgroup:
+        - row "Project Workspace Status":
+          - columnheader "Project"
+          - columnheader "Workspace"
+          - columnheader "Status"
+      - rowgroup:
+        - row "The saved projects list is currently unavailable.":
+          - cell "The saved projects list is currently unavailable."
+    - button "Open workspace" [disabled]
+
+# create-project
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Miru / Creator Mode
+  - navigation "Global controls":
+    - button "Back to Learning Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Miru navigation":
+    - button "Miru Chat"
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - navigation "Creator tools":
+    - button "Task Panel"
+    - button "Fun Fact Magazine"
+    - button "Creator Mode"
+  - status:
+    - strong: Task Tracker
+    - text: No active task
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "Start a New Project":
+    - heading "Start a New Project" [level=2]
+    - text: Project name
+    - textbox "Project name"
+    - text: Description
+    - textbox "Description"
+    - button "Create Project" [disabled]
+    - paragraph: Project creation is unavailable. Your draft stays in memory while you switch pages in this tab. Refreshing or closing the tab clears it.
+    - button "Back to Workspace"
+
+# workspace-history
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Miru / Creator Mode
+  - navigation "Global controls":
+    - button "Back to Learning Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Miru navigation":
+    - button "Miru Chat"
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - navigation "Creator tools":
+    - button "Task Panel"
+    - button "Fun Fact Magazine"
+    - button "Creator Mode"
+  - status:
+    - strong: Task Tracker
+    - text: No active task
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "Workspace History and Restore":
+    - heading "Workspace History and Restore" [level=2]
+    - heading "Recent workspaces" [level=3]
+    - paragraph: Reopen and restore require account-specific workspace history and saved project tab state.
+    - button "Reopen" [disabled]
+    - button "Restore" [disabled]
+    - button "Back to Projects"
+
+# dataset
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Miru / Creator Mode
+  - navigation "Global controls":
+    - button "Back to Learning Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Miru navigation":
+    - button "Miru Chat"
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - navigation "Creator tools":
+    - button "Task Panel"
+    - button "Fun Fact Magazine"
+    - button "Creator Mode"
+  - status:
+    - strong: Task Tracker
+    - text: No active task
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - navigation "Project tools":
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - region "Dataset":
+    - heading "Dataset" [level=2]
+    - strong: No project dataset loaded
+    - paragraph: Select a local file below. Import and column inspection are currently unavailable.
+    - text: Saved dataset
+    - combobox "Saved dataset" [disabled]:
+      - option "No project dataset service connected" [selected]
+    - button "Project datasets"
+    - group:
+      - text: Import dataset Choose a local file
+      - button "Choose a local file"
+      - button "Add uploaded dataset" [disabled]
+      - button "Add BlankPage materials dataset" [disabled]
+    - group: Column details
+    - group: Quality checks
+    - paragraph: Import, inspection, and dataset versions require the project dataset and permissions APIs.
+
+# project-files
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Miru / Creator Mode
+  - navigation "Global controls":
+    - button "Back to Learning Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Miru navigation":
+    - button "Miru Chat"
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - navigation "Creator tools":
+    - button "Task Panel"
+    - button "Fun Fact Magazine"
+    - button "Creator Mode"
+  - status:
+    - strong: Task Tracker
+    - text: No active task
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - navigation "Project tools":
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - region "Project Datasets":
+    - heading "Project Datasets" [level=2]
+    - text: Saved dataset
+    - combobox "Saved dataset" [disabled]:
+      - option "No project dataset service connected" [selected]
+    - button "Use project file" [disabled]
+    - group:
+      - text: Import dataset Choose a local file
+      - button "Choose a local file"
+      - button "Add uploaded dataset" [disabled]
+      - button "Add BlankPage materials dataset" [disabled]
+    - paragraph: Import, inspection, and dataset versions require the project dataset and permissions APIs.
+    - button "Back to Dataset"
+
+# models
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Miru / Creator Mode
+  - navigation "Global controls":
+    - button "Back to Learning Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Miru navigation":
+    - button "Miru Chat"
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - navigation "Creator tools":
+    - button "Task Panel"
+    - button "Fun Fact Magazine"
+    - button "Creator Mode"
+  - status:
+    - strong: Task Tracker
+    - text: No active task
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - navigation "Project tools":
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - region "Models":
+    - heading "Models" [level=2]
+    - paragraph: Train a model on a project dataset and review the plan before running.
+    - text: Project dataset
+    - combobox "Project dataset" [disabled]:
+      - option "No dataset service connected" [selected]
+    - text: Target column
+    - combobox "Target column" [disabled]:
+      - option "Select a dataset first" [selected]
+    - text: Feature columns
+    - combobox "Feature columns" [disabled]:
+      - option "Select a dataset first" [selected]
+    - text: Model type
+    - combobox "Model type" [disabled]:
+      - option "No model catalog connected" [selected]
+    - group: Training parameters
+    - button "Review training plan" [disabled]
+    - button "Training review and results"
+    - button "Band-gap model run"
+    - paragraph: Training requires project datasets, model configuration, and a training worker.
+
+# prediction
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Miru / Creator Mode
+  - navigation "Global controls":
+    - button "Back to Learning Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Miru navigation":
+    - button "Miru Chat"
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - navigation "Creator tools":
+    - button "Task Panel"
+    - button "Fun Fact Magazine"
+    - button "Creator Mode"
+  - status:
+    - strong: Task Tracker
+    - text: No active task
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - navigation "Project tools":
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - region "Prediction":
+    - heading "Prediction" [level=2]
+    - paragraph: Use a saved model or calculate a band gap with the Varshni equation.
+    - heading "Saved project model" [level=3]
+    - text: Saved model run
+    - combobox "Saved model run" [disabled]:
+      - option "No model history connected" [selected]
+    - text: Prediction dataset
+    - combobox "Prediction dataset" [disabled]:
+      - option "No dataset service connected" [selected]
+    - button "Run dataset prediction" [disabled]
+    - paragraph: Predicted rows and validation metrics require a saved model and the prediction API.
+    - button "Use the Varshni equation"
+
+# graphs
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Miru / Creator Mode
+  - navigation "Global controls":
+    - button "Back to Learning Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Miru navigation":
+    - button "Miru Chat"
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - navigation "Creator tools":
+    - button "Task Panel"
+    - button "Fun Fact Magazine"
+    - button "Creator Mode"
+  - status:
+    - strong: Task Tracker
+    - text: No active task
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - navigation "Project tools":
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - region "Graphs":
+    - heading "Graphs" [level=2]
+    - paragraph: Configure a graph from project data and save it to the workspace.
+    - text: Graph source
+    - combobox "Graph source":
+      - option "Dataset" [selected]
+      - option "Model evaluation"
+      - option "Latest prediction"
+    - text: Source data
+    - combobox "Source data" [disabled]:
+      - option "No project data connected" [selected]
+    - group:
+      - text: Chart settings X axis
+      - combobox "X axis" [disabled]:
+        - option "Select source data first" [selected]
+      - text: Y axis
+      - combobox "Y axis" [disabled]:
+        - option "Select source data first" [selected]
+      - text: Chart type
+      - combobox "Chart type":
+        - option "Scatter" [selected]
+        - option "Line"
+        - option "Bar"
+      - button "Generate and save graph" [disabled]
+    - paragraph: Chart rendering, saved graphs, and PNG downloads require the graph and artifact APIs.
+
+# task-panel
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Miru / Creator Mode
+  - navigation "Global controls":
+    - button "Back to Learning Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Miru navigation":
+    - button "Miru Chat"
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - navigation "Creator tools":
+    - button "Task Panel"
+    - button "Fun Fact Magazine"
+    - button "Creator Mode"
+  - status:
+    - strong: Task Tracker
+    - text: No active task
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "Task Panel":
+    - heading "Task Panel" [level=2]
+    - button "Task Planning"
+    - button "Plan Status and Controls"
+    - button "Refresh tasks"
+    - text: Task status
+    - combobox "Task status":
+      - option "All" [selected]
+      - option "Active"
+      - option "Completed"
+      - option "Incomplete"
+    - status:
+      - heading "No tasks yet" [level=3]
+      - paragraph: Open Task Planning to draft your first engineering task.
+
+# task-details
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Miru / Creator Mode
+  - navigation "Global controls":
+    - button "Back to Learning Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Miru navigation":
+    - button "Miru Chat"
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - navigation "Creator tools":
+    - button "Task Panel"
+    - button "Fun Fact Magazine"
+    - button "Creator Mode"
+  - status:
+    - strong: Task Tracker
+    - text: No active task
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "Task Details":
+    - heading "Task Details" [level=2]
+    - button "Back"
+    - button "Open Task Panel"
+    - paragraph: Choose a task from Task Panel or Task Tracker.
+
+# training-review
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Miru / Creator Mode
+  - navigation "Global controls":
+    - button "Back to Learning Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Miru navigation":
+    - button "Miru Chat"
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - navigation "Creator tools":
+    - button "Task Panel"
+    - button "Fun Fact Magazine"
+    - button "Creator Mode"
+  - status:
+    - strong: Task Tracker
+    - text: No active task
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - navigation "Project tools":
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - region "Training Review and Results":
+    - heading "Training Review and Results" [level=2]
+    - heading "Training configuration" [level=3]
+    - paragraph: Dataset version, target, features, and parameters appear when a training plan is prepared.
+    - button "Confirm & Run" [disabled]
+    - button "Back to Models"
+    - heading "Model run results" [level=3]
+    - paragraph: Training, cancellation confirmation, validation metrics, and saved model history require the training API and worker.
+
+# bandgap-model
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Miru / Creator Mode
+  - navigation "Global controls":
+    - button "Back to Learning Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Miru navigation":
+    - button "Miru Chat"
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - navigation "Creator tools":
+    - button "Task Panel"
+    - button "Fun Fact Magazine"
+    - button "Creator Mode"
+  - status:
+    - strong: Task Tracker
+    - text: No active task
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - navigation "Project tools":
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - region "Band-gap Model Run":
+    - heading "Band-gap Model Run" [level=2]
+    - group: Training parameters
+    - button "Confirm request and review parameters" [disabled]
+    - button "Training review and results"
+    - paragraph: The band-gap model run requires Matminer data and the training worker.
+    - button "Back to Models"
+
+# analyzer
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Miru / Creator Mode
+  - navigation "Global controls":
+    - button "Back to Learning Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Miru navigation":
+    - button "Miru Chat"
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - navigation "Creator tools":
+    - button "Task Panel"
+    - button "Fun Fact Magazine"
+    - button "Creator Mode"
+  - status:
+    - strong: Task Tracker
+    - text: No active task
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - navigation "Project tools":
+    - button "Projects"
+    - button "Dataset"
+    - button "Models"
+    - button "Prediction"
+    - button "Graphs"
+  - region "Band Gap Analyzer":
+    - heading "Band Gap Analyzer" [level=2]
+    - paragraph: Estimate a semiconductor’s band gap at a given temperature using the Varshni equation.
+    - heading "Inputs" [level=3]
+    - group:
+      - text: Material
+      - combobox "Material":
+        - option "GaAs" [selected]
+      - text: Valley
+      - combobox "Valley":
+        - option "Gamma" [selected]
+      - text: Temperature (K)
+      - spinbutton "Temperature (K)": "300"
+      - button "Calculate"
+    - region "Result":
+      - heading "Result" [level=3]
+      - status: Run the analysis to see the estimated band gap.
+  - button "Back to Predictions"
+
+# settings
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Frank / Conversation Mode
+  - navigation "Global controls":
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Preferences":
+    - button "Settings"
+    - button "Account"
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "Settings":
+    - heading "Settings" [level=2]
+    - heading "Workspace" [level=3]
+    - text: Learning Mode
+    - button "Open Frank"
+    - text: Creator Mode
+    - button "Open Miru"
+    - text: Account options
+    - button "Open account"
+    - heading "Administration" [level=3]
+    - button "Open administration"
+    - button "Back"
+
+# api-management
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Frank / Conversation Mode
+  - navigation "Global controls":
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Preferences":
+    - button "Settings"
+    - button "Account"
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "API Management":
+    - heading "API Management" [level=2]
+    - heading "Application APIs" [level=3]
+    - paragraph: Check the connection to the Band Gap Analyzer service.
+    - button "Check connection"
+    - status
+    - heading "AI providers" [level=3]
+    - paragraph: Frank and Miru require server-side provider configuration. Provider management is pending.
+    - button "Back"
+
+# account
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Frank / Conversation Mode
+  - navigation "Global controls":
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Preferences":
+    - button "Settings"
+    - button "Account"
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "Account / Profile":
+    - heading "Account / Profile" [level=2]
+    - heading "Profile" [level=3]
+    - text: Username
+    - textbox "Username" [disabled]:
+      - /placeholder: Account service unavailable
+    - heading "Session" [level=3]
+    - button "Sign out" [disabled]
+    - paragraph: Profile and sign-out require the account API.
+    - button "Back"
+
+# mode
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Frank / Conversation Mode
+  - navigation "Global controls":
+    - button "Open Creator Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Frank navigation":
+    - button "Conversation Mode"
+    - group: Learning Mode
+    - button "My Files unavailable" [disabled]: My Files
+    - button "Fun Fact Magazine"
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "Mode Changer":
+    - heading "Mode Changer" [level=2]
+    - paragraph: "Current mode: Conversation Mode"
+    - button "Conversation Mode"
+    - button "Learning Mode"
+    - button "Creator Mode"
+    - button "Cancel"
+
+# administration
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Frank / Conversation Mode
+  - navigation "Global controls":
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Preferences":
+    - button "Settings"
+    - button "Account"
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "Administration":
+    - heading "Administration" [level=2]
+    - heading "Administrator access" [level=3]
+    - paragraph: Administrator tools require a verified owner session.
+    - heading "Review" [level=3]
+    - paragraph: Publication and knowledge review require the review service.
+    - heading "Recovery" [level=3]
+    - paragraph: Backup and recovery operations require the authorized recovery service.
+    - button "Back to Settings"
+
+# creator-confirm
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - heading "空白 Blank Page" [level=1]:
+    - button "空白 Blank Page"
+  - paragraph: 一个平台，一片天空，一张白纸。
+  - text: Frank / Conversation Mode
+  - navigation "Global controls":
+    - button "Open Creator Mode"
+    - button "Settings"
+    - button "Account"
+- complementary "Platform navigation":
+  - button "Collapse sidebar" [expanded]
+  - navigation "Frank navigation":
+    - button "Conversation Mode"
+    - group: Learning Mode
+    - button "My Files unavailable" [disabled]: My Files
+    - button "Fun Fact Magazine"
+  - navigation "Workspace options":
+    - button "API Management"
+    - button "Mode Changer"
+- main:
+  - region "Enable Creator Mode?":
+    - dialog "Enable Creator Mode?":
+      - heading "Enable Creator Mode?" [level=2]
+      - paragraph: Switch to Miru’s workspace to use the Creator Mode tools.
+      - button "Cancel"
+      - button "Confirm"
+````
